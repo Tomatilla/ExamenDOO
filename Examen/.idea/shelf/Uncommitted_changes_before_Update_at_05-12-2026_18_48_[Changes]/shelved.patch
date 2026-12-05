@@ -1,0 +1,35 @@
+Index: src/main/java/cl/duoc/examen/dao/FotoLumenDAO.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/cl/duoc/examen/dao/FotoLumenDAO.java b/src/main/java/cl/duoc/examen/dao/FotoLumenDAO.java
+new file mode 100644
+--- /dev/null	(date 1796507230975)
++++ b/src/main/java/cl/duoc/examen/dao/FotoLumenDAO.java	(date 1796507230975)
+@@ -0,0 +1,25 @@
++package cl.duoc.examen.dao;
++
++import cl.duoc.fotolumen.model.*;
++
++import java.util.List;
++
++public interface FotoLumenDAO {
++    List<Cliente> listarClientes() throws PersistenciaException;
++
++    List<ReservaFoto> listarReservas() throws PersistenciaException;
++
++    void insertarCliente(Cliente c) throws PersistenciaException;
++
++    void insertarReserva(ReservaFoto r) throws PersistenciaException;
++
++    void actualizarReserva(ReservaFoto r) throws PersistenciaException;
++
++    void eliminarReserva(String codigo) throws PersistenciaException;
++
++    boolean existeCodigoReserva(String codigo) throws PersistenciaException;
++
++    String siguienteCodigoReserva() throws PersistenciaException;
++
++    String siguienteCodigoCliente() throws PersistenciaException;
++}
