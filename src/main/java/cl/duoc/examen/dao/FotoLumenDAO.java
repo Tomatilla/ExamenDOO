@@ -1,4 +1,4 @@
-package cl.duoc.examen.DAO;
+package cl.duoc.examen.dao;
 
 import cl.duoc.examen.model.*;
 

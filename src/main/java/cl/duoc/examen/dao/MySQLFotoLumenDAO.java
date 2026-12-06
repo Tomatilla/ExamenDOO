@@ -1,6 +1,6 @@
-package cl.duoc.examen.DAO;
+package cl.duoc.examen.dao;
 
-import cl.duoc.examen.conexion.ConexionBD;
+import cl.duoc.examen.database.ConexionBD;
 import cl.duoc.examen.model.Cliente;
 import cl.duoc.examen.model.Producto;
 import cl.duoc.examen.model.ReservaFoto;
