@@ -20,14 +20,14 @@ public class Cliente {
     public String getCorreo() { return correo; }
 
     public void setNombre(String nombre) {
-        if (nombre== null || nombre==" ") {
+        if (nombre== null || nombre.equals(" ")) {
             throw new IllegalArgumentException("El nombre del cliente es obligatorio");
         }
         this.nombre =nombre.trim();
     }
 
     public void setCorreo(String correo) {
-        if (correo ==null || correo==" ") {
+        if (correo ==null || correo.equals(" ")) {
             throw new IllegalArgumentException("Ingresa un correo electrónico válido.");
         }
         this.correo = correo.trim();
