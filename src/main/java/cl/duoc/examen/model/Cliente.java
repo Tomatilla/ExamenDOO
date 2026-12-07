@@ -7,7 +7,7 @@ public class Cliente {
     private String correo;
 
     public Cliente(String codigo, String nombre, String correo) {
-        if (codigo == null || codigo == " ") {
+        if (codigo == null || codigo.isBlank()) {
             throw new IllegalArgumentException("El código del cliente es obligatorio");
         }
         this.codigo = codigo;
