@@ -1,6 +1,6 @@
 package cl.duoc.examen.database;
 
-import cl.duoc.examen.dao.PersistenciaException;
+import cl.duoc.examen.DAO.PersistenciaException;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
