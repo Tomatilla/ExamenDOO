@@ -1,4 +1,4 @@
-package cl.duoc.examen.dao;
+package cl.duoc.examen.DAO;
 
 public class PersistenciaException extends RuntimeException {
     public PersistenciaException(String m) {

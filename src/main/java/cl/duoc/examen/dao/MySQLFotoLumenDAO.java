@@ -1,4 +1,4 @@
-package cl.duoc.examen.dao;
+package cl.duoc.examen.DAO;
 
 import cl.duoc.examen.database.ConexionBD;
 import cl.duoc.examen.model.Cliente;
