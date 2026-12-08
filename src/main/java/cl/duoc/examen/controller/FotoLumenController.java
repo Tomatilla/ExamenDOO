@@ -21,7 +21,7 @@ import java.util.Optional;
 
 /**
  * Controlador de la pantalla principal
- * Se comunica directamente con el DAO, sin utilizar repository
+ * Se comunica directamente con el dao, sin utilizar repository
  *
  */
 public class FotoLumenController {
