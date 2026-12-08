@@ -1,7 +1,7 @@
 package cl.duoc.examen.controller;
 
-import cl.duoc.examen.DAO.FotoLumenDAO;
-import cl.duoc.examen.DAO.MySQLFotoLumenDAO;
+import cl.duoc.examen.dao.FotoLumenDAO;
+import cl.duoc.examen.dao.MySQLFotoLumenDAO;
 import cl.duoc.examen.model.Cliente;
 import cl.duoc.examen.model.Producto;
 import cl.duoc.examen.model.ReservaFoto;
