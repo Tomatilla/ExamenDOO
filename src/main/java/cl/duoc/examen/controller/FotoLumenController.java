@@ -1,11 +1,12 @@
 package cl.duoc.examen.controller;
 
-import cl.duoc.examen.dao.FotoLumenDAO;
-import cl.duoc.examen.dao.MySQLFotoLumenDAO;
 import cl.duoc.examen.model.Cliente;
 import cl.duoc.examen.model.Producto;
 import cl.duoc.examen.model.ReservaFoto;
 import cl.duoc.examen.model.Retrato;
+import cl.duoc.examen.navigation.Navegador;
+import cl.duoc.examen.repository.FotoLumenRepository;
+import cl.duoc.examen.util.Dialogos;
 import javafx.application.Platform;
 import javafx.beans.binding.BooleanBinding;
 import javafx.beans.property.ReadOnlyObjectWrapper;
@@ -19,18 +20,17 @@ import javafx.scene.control.*;
 
 import java.text.Normalizer;
 import java.util.List;
-import java.util.Optional;
 
-/*** Controlador de la pantalla principal
- * Se comunica directamente con el dao, sin utilizar repository
- * Favor de no volver a cambiar el nombre del dao/DAO
+/**
+ * Controlador de la vista principal
  *
  */
 public class FotoLumenController {
 
     private static final String TIPO_RETRATO = "Retrato";
     private static final String TIPO_PRODUCTO = "Producto";
-    private static final int LIMITE_SOLICITUDES_POR_CLIENTE = 5;
+    private static final List<String> CLASES_ESTADO =
+            List.of("estado-pendiente", "estado-proceso", "estado-finalizada");
 
     @FXML
     private TextField txtBuscar;
@@ -40,6 +40,8 @@ public class FotoLumenController {
     private Button btnBuscar;
     @FXML
     private Button btnVerTodo;
+    @FXML
+    private Button btnClientes;
 
     @FXML
     private TableView<ReservaFoto> tablaReservas;
@@ -81,6 +83,14 @@ public class FotoLumenController {
     private TextField txtEscala;
     @FXML
     private TextField txtEdicion;
+    @FXML
+    private Label lblPersonas;
+    @FXML
+    private Label lblFondo;
+    @FXML
+    private Label lblEscala;
+    @FXML
+    private Label lblEdicion;
 
     @FXML
     private Button btnRegistrar;
@@ -93,12 +103,17 @@ public class FotoLumenController {
     @FXML
     private Label lblCantidad;
 
-    private final FotoLumenDAO dao = new MySQLFotoLumenDAO();
+    private final FotoLumenRepository repositorio;
+    private final Navegador navegador;
     private final ObservableList<ReservaFoto> reservas = FXCollections.observableArrayList();
     private FilteredList<ReservaFoto> reservasFiltradas;
 
     private ReservaFoto reservaEnEdicion;
 
+    public FotoLumenController(FotoLumenRepository repositorio, Navegador navegador) {
+        this.repositorio = repositorio;
+        this.navegador = navegador;
+    }
     @FXML
     public void initialize() {
         configurarCombos();
@@ -110,7 +125,7 @@ public class FotoLumenController {
             cargarReservas();
         } catch (RuntimeException e) {
             String detalle = detalle(e);
-            Platform.runLater(() -> mostrarError("No se pudieron cargar los datos", detalle));
+            Platform.runLater(() -> Dialogos.error(btnRegistrar, "No se pudieron cargar los datos", detalle));
         }
         limpiarFormulario();
     }
@@ -145,16 +160,12 @@ public class FotoLumenController {
             }
         });
 
-        tablaReservas.setRowFactory(tv -> {
-            TableRow<ReservaFoto> fila = new TableRow<ReservaFoto>() {
-                @Override
-                protected void updateItem(ReservaFoto reserva, boolean vacio) {
-                    super.updateItem(reserva, vacio);
-                    pintarFila(this);
-                }
-            };
-            fila.selectedProperty().addListener((obs, anterior, nuevo) -> pintarFila(fila));
-            return fila;
+        tablaReservas.setRowFactory(tv -> new TableRow<>() {
+            @Override
+            protected void updateItem(ReservaFoto reserva, boolean vacio) {
+                super.updateItem(reserva, vacio);
+                pintarFila(this);
+            }
         });
 
         tablaReservas.getSelectionModel().selectedItemProperty().addListener((obs, anterior, seleccionada) -> {
@@ -166,18 +177,17 @@ public class FotoLumenController {
         });
     }
 
+    /** El color de cada fila según el estado lo define estilo.css mediante estas clases */
     private void pintarFila(TableRow<ReservaFoto> fila) {
+        fila.getStyleClass().removeAll(CLASES_ESTADO);
         ReservaFoto reserva = fila.getItem();
-        if (fila.isEmpty() || reserva == null || fila.isSelected()) {
-            fila.setStyle("");
-        } else if (ReservaFoto.PENDIENTE.equals(reserva.getEstado())) {
-            fila.setStyle("-fx-background-color: #fff3cd;");
+        if (fila.isEmpty() || reserva == null) return;
+        if (ReservaFoto.PENDIENTE.equals(reserva.getEstado())) {
+            fila.getStyleClass().add("estado-pendiente");
         } else if (ReservaFoto.EN_PROCESO.equals(reserva.getEstado())) {
-            fila.setStyle("-fx-background-color: #dceeff;");
+            fila.getStyleClass().add("estado-proceso");
         } else if (ReservaFoto.FINALIZADA.equals(reserva.getEstado())) {
-            fila.setStyle("-fx-background-color: #dff3e4;");
-        } else {
-            fila.setStyle("");
+            fila.getStyleClass().add("estado-finalizada");
         }
     }
 
@@ -197,7 +207,7 @@ public class FotoLumenController {
     }
 
     private void cargarClientes() {
-        List<Cliente> datos = dao.listarClientes();
+        List<Cliente> datos = repositorio.listarClientes();
         String codigoFormulario = codigoDe(cmbCliente.getValue());
         String codigoBusqueda = codigoDe(cmbBusCliente.getValue());
         cmbCliente.setItems(FXCollections.observableArrayList(datos));
@@ -207,7 +217,7 @@ public class FotoLumenController {
     }
 
     private void cargarReservas() {
-        reservas.setAll(dao.listarReservas());
+        reservas.setAll(repositorio.buscarReservas());
         actualizarCantidad();
     }
 
@@ -252,36 +262,36 @@ public class FotoLumenController {
         try {
             Cliente cliente = leerCliente();
             ReservaFoto reserva = leerReserva(cliente, null);
-            if (dao.existeCodigoReserva(reserva.getCodigo())) {
-                throw new IllegalArgumentException("Ya existe una solicitud con el código " + reserva.getCodigo() + ".");
+            if (cmbCliente.getValue() == null) {
+                repositorio.registrar(cliente, reserva);   // cliente nuevo + su solicitud
+            } else {
+                repositorio.registrar(reserva);            // cliente existente
             }
-            validarLimiteR2(cliente.getCodigo(), null);
-            guardarClienteSiEsNuevo(cliente);
-            dao.insertarReserva(reserva);
             refrescarTodo();
-            mostrarInformacion("Solicitud registrada", "La solicitud se guardó correctamente.");
+            Dialogos.informacion(btnRegistrar, "Solicitud registrada", "La solicitud se guardó correctamente.");
         } catch (RuntimeException e) {
-            mostrarError("No se pudo registrar la solicitud", detalle(e));
+            Dialogos.error(btnRegistrar, "No se pudo registrar la solicitud", detalle(e));
         }
     }
 
     @FXML
     private void editarReserva() {
         if (reservaEnEdicion == null) {
-            mostrarInformacion("Selecciona una solicitud", "Primero debes seleccionar una fila de la tabla.");
+            Dialogos.informacion(btnEditar, "Selecciona una solicitud", "Primero debes seleccionar una fila de la tabla.");
             return;
         }
         String codigoActual = reservaEnEdicion.getCodigo();
         try {
             Cliente cliente = leerCliente();
             ReservaFoto actualizada = leerReserva(cliente, codigoActual);
-            validarLimiteR2(cliente.getCodigo(), codigoActual);
-            guardarClienteSiEsNuevo(cliente);
-            dao.actualizarReserva(actualizada);
+            if (cmbCliente.getValue() == null) {
+                repositorio.registrar(cliente);
+            }
+            repositorio.actualizar(actualizada);
             refrescarTodo();
-            mostrarInformacion("Solicitud actualizada", "Los cambios se guardaron correctamente.");
+            Dialogos.informacion(btnEditar, "Solicitud actualizada", "Los cambios se guardaron correctamente.");
         } catch (RuntimeException e) {
-            mostrarError("No se pudo actualizar la solicitud", detalle(e));
+            Dialogos.error(btnEditar, "No se pudo actualizar la solicitud", detalle(e));
         }
     }
 
@@ -289,23 +299,44 @@ public class FotoLumenController {
     private void eliminarReserva() {
         ReservaFoto seleccionada = tablaReservas.getSelectionModel().getSelectedItem();
         if (seleccionada == null) {
-            mostrarInformacion("Selecciona una solicitud", "Primero debes seleccionar una fila de la tabla.");
+            Dialogos.informacion(btnEliminar, "Selecciona una solicitud", "Primero debes seleccionar una fila de la tabla.");
             return;
         }
-
-        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
-        confirmacion.setTitle("Confirmar eliminación");
-        confirmacion.setHeaderText("¿Eliminar la solicitud " + seleccionada.getCodigo() + "?");
-        confirmacion.setContentText("Esta acción no se puede deshacer.");
-        Optional<ButtonType> respuesta = confirmacion.showAndWait();
-        if (respuesta.isPresent() && respuesta.get() == ButtonType.OK) {
+        boolean confirmada = Dialogos.confirmar(btnEliminar, "Confirmar eliminación",
+                "¿Eliminar la solicitud " + seleccionada.getCodigo() + "?",
+                "Esta acción no se puede deshacer.", true);
+        if (confirmada) {
             try {
-                dao.eliminarReserva(seleccionada.getCodigo());
+                repositorio.eliminar(seleccionada);
                 refrescarTodo();
-                mostrarInformacion("Solicitud eliminada", "La solicitud fue eliminada.");
+                Dialogos.informacion(btnEliminar, "Solicitud eliminada", "La solicitud fue eliminada.");
             } catch (RuntimeException e) {
-                mostrarError("No se pudo eliminar la solicitud", detalle(e));
+                Dialogos.error(btnEliminar, "No se pudo eliminar la solicitud", detalle(e));
             }
+        }
+    }
+
+    // ------------------------------------------------------------
+    // Navegacion
+    // ----------------------------------------------------------
+
+    @FXML
+    private void irAClientes() {
+        Cliente actual = cmbCliente.getValue() != null ? cmbCliente.getValue() : cmbBusCliente.getValue();
+        navegador.irAClientes(actual);
+    }
+
+    public void recibirCliente(Cliente cliente, Navegador.UsoCliente uso) {
+        try {
+            refrescarTodo();
+        } catch (RuntimeException e) {
+            Dialogos.error(btnRegistrar, "No se pudieron cargar los datos", detalle(e));
+            return;
+        }
+        if (cliente == null || uso == null) return;
+        switch (uso) {
+            case FILTRAR_SOLICITUDES -> seleccionarPorCodigo(cmbBusCliente, cliente.getCodigo());
+            case NUEVA_SOLICITUD -> seleccionarPorCodigo(cmbCliente, cliente.getCodigo());
         }
     }
 
@@ -377,6 +408,16 @@ public class FotoLumenController {
         txtFondo.setDisable(!retrato);
         txtEscala.setDisable(!producto);
         txtEdicion.setDisable(!producto);
+        // solo se muestran los campos que corresponden al tipo elegido
+        mostrar(retrato, lblPersonas, txtPersonas, lblFondo, txtFondo);
+        mostrar(producto, lblEscala, txtEscala, lblEdicion, txtEdicion);
+    }
+
+    private void mostrar(boolean visible, javafx.scene.Node... nodos) {
+        for (javafx.scene.Node nodo : nodos) {
+            nodo.setVisible(visible);
+            nodo.setManaged(visible);
+        }
     }
 
     private void alElegirCliente(Cliente elegido) {
@@ -396,7 +437,7 @@ public class FotoLumenController {
         if (elegido != null) return elegido;
 
         String codigo = texto(txtCodigoCli).toUpperCase();
-        if (!codigo.matches("ENT-[0-9]{4}")) {
+        if (!Cliente.esCodigoValido(codigo)) {
             throw new IllegalArgumentException("El código del cliente debe tener formato ENT-0001.");
         }
         String nombre = texto(txtNombreCli);
@@ -404,13 +445,8 @@ public class FotoLumenController {
             throw new IllegalArgumentException("El nombre del cliente es obligatorio.");
         }
         String correo = texto(txtCorreoCli);
-        if (!correo.contains("@") || !correo.contains(".")) {
+        if (!Cliente.esCorreoValido(correo)) {
             throw new IllegalArgumentException("Ingresa un correo electrónico válido.");
-        }
-        for (Cliente existente : dao.listarClientes()) {
-            if (existente.getCodigo().equals(codigo)) {
-                throw new IllegalArgumentException("Ya existe el cliente " + codigo + ". Selecciónalo de la lista.");
-            }
         }
         return new Cliente(codigo, nombre, correo);
     }
@@ -433,24 +469,6 @@ public class FotoLumenController {
             return new Producto(codigo, descripcion, sesiones, estado, cliente, escala, edicion);
         }
         throw new IllegalArgumentException("Selecciona el tipo de solicitud.");
-    }
-
-    private void guardarClienteSiEsNuevo(Cliente cliente) {
-        if (cmbCliente.getValue() == null) {
-            dao.insertarCliente(cliente);
-        }
-    }
-
-    private void validarLimiteR2(String codigoCliente, String codigoActual) {
-        int cantidad = 0;
-        for (ReservaFoto otra : dao.listarReservas()) {
-            boolean mismoCliente = otra.getCliente().getCodigo().equals(codigoCliente);
-            boolean esOtraSolicitud = codigoActual == null || !otra.getCodigo().equals(codigoActual);
-            if (mismoCliente && esOtraSolicitud) cantidad++;
-        }
-        if (cantidad >= LIMITE_SOLICITUDES_POR_CLIENTE) {
-            throw new IllegalArgumentException("El cliente ya tiene cinco solicitudes registradas. No puede agregar otra.");
-        }
     }
 
     private int leerEntero(TextField campo, String nombre) {
@@ -479,7 +497,7 @@ public class FotoLumenController {
 
     private String codigoSugerido(boolean deCliente) {
         try {
-            return deCliente ? dao.siguienteCodigoCliente() : dao.siguienteCodigoReserva();
+            return deCliente ? repositorio.siguienteCodigoCliente() : repositorio.siguienteCodigoReserva();
         } catch (RuntimeException e) {
             return "";
         }
@@ -525,21 +543,5 @@ public class FotoLumenController {
             mensaje = mensaje + "\n" + causa.getMessage();
         }
         return mensaje.isBlank() ? "Ocurrió un error inesperado." : mensaje;
-    }
-
-    private void mostrarInformacion(String titulo, String mensaje) {
-        Alert alerta = new Alert(Alert.AlertType.INFORMATION);
-        alerta.setTitle(titulo);
-        alerta.setHeaderText(null);
-        alerta.setContentText(mensaje);
-        alerta.showAndWait();
-    }
-
-    private void mostrarError(String titulo, String mensaje) {
-        Alert alerta = new Alert(Alert.AlertType.ERROR);
-        alerta.setTitle(titulo);
-        alerta.setHeaderText(null);
-        alerta.setContentText(mensaje == null ? "Ocurrió un error inesperado." : mensaje);
-        alerta.showAndWait();
     }
 }

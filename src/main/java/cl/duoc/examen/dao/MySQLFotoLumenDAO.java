@@ -53,22 +53,34 @@ public class MySQLFotoLumenDAO implements FotoLumenDAO {
 
     @Override
     public List<ReservaFoto> listarReservas() throws PersistenciaException {
+        return consultarReservas(null);
+    }
+
+    @Override
+    public List<ReservaFoto> listarReservas(String codigoCliente) throws PersistenciaException {
+        return consultarReservas(codigoCliente);
+    }
+
+   private List<ReservaFoto> consultarReservas(String codigoCliente) throws PersistenciaException {
         List<ReservaFoto> lista = new ArrayList<>();
         String sql = "SELECT r.codigo, r.tipo, r.descripcion, r.sesiones, r.estado, "
                 + "r.personas, r.fondo, r.escala, r.edicion, c.codigo AS cliente_codigo, "
                 + "c.nombre, c.correo FROM reserva_foto r JOIN cliente c "
-                + "ON r.cliente_codigo = c.codigo ORDER BY r.codigo";
-        try (Connection cn = ConexionBD.abrir();
-             PreparedStatement ps = cn.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
-            while (rs.next()) {
-                Cliente cliente = new Cliente(rs.getString("cliente_codigo"),
-                        rs.getString("nombre"), rs.getString("correo"));
-                lista.add(crearReserva(rs, cliente));
+                + "ON r.cliente_codigo = c.codigo"
+                + (codigoCliente == null ? "" : " WHERE r.cliente_codigo = ?")
+                + " ORDER BY r.codigo";
+        try (Connection cn = ConexionBD.abrir(); PreparedStatement ps = cn.prepareStatement(sql)) {
+            if (codigoCliente != null) ps.setString(1, codigoCliente);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Cliente cliente = new Cliente(rs.getString("cliente_codigo"),
+                            rs.getString("nombre"), rs.getString("correo"));
+                    lista.add(crearReserva(rs, cliente));
+                }
             }
             return lista;
         } catch (SQLException e) {
-            throw new PersistenciaException("No se pudieron cargar las solicitudes.", e);
+            throw new PersistenciaException("No se pudieron cargar las solicitudes", e);
         }
     }
 
@@ -82,6 +94,59 @@ public class MySQLFotoLumenDAO implements FotoLumenDAO {
             ps.executeUpdate();
         } catch (SQLException e) {
             throw new PersistenciaException("No se pudo registrar el cliente: " + e.getMessage(), e);
+        }
+    }
+
+    @Override
+    public void actualizarCliente(Cliente cliente) throws PersistenciaException {
+        String sql = "UPDATE cliente SET nombre=?, correo=? WHERE codigo=?";
+        try (Connection cn = ConexionBD.abrir(); PreparedStatement ps = cn.prepareStatement(sql)) {
+            ps.setString(1, cliente.getNombre());
+            ps.setString(2, cliente.getCorreo());
+            ps.setString(3, cliente.getCodigo());
+            if (ps.executeUpdate() == 0) throw new SQLException("El cliente ya no existe.");
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudo actualizar el cliente: " + e.getMessage(), e);
+        }
+    }
+
+    @Override
+    public void eliminarCliente(String codigo) throws PersistenciaException {
+        String sql = "DELETE FROM cliente WHERE codigo=?";
+        try (Connection cn = ConexionBD.abrir(); PreparedStatement ps = cn.prepareStatement(sql)) {
+            ps.setString(1, codigo);
+            if (ps.executeUpdate() == 0) throw new SQLException("No se encontró el cliente.");
+        } catch (SQLIntegrityConstraintViolationException e) {
+            throw new PersistenciaException("El cliente tiene solicitudes asociadas y no puede eliminarse.", e);
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudo eliminar el cliente: " + e.getMessage(), e);
+        }
+    }
+
+    @Override
+    public boolean existeCodigoCliente(String codigo) throws PersistenciaException {
+        String sql = "SELECT 1 FROM cliente WHERE codigo=?";
+        try (Connection cn = ConexionBD.abrir(); PreparedStatement ps = cn.prepareStatement(sql)) {
+            ps.setString(1, codigo);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudo validar el código de cliente.", e);
+        }
+    }
+
+    @Override
+    public int contarReservasDeCliente(String codigoCliente) throws PersistenciaException {
+        String sql = "SELECT COUNT(*) FROM reserva_foto WHERE cliente_codigo=?";
+        try (Connection cn = ConexionBD.abrir(); PreparedStatement ps = cn.prepareStatement(sql)) {
+            ps.setString(1, codigoCliente);
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                return rs.getInt(1);
+            }
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudieron contar las solicitudes del cliente.", e);
         }
     }
 
@@ -182,7 +247,6 @@ public class MySQLFotoLumenDAO implements FotoLumenDAO {
     }
 
     private String siguienteCodigo(String tabla, String prefijo) throws PersistenciaException {
-        // Los nombres de tabla son constantes internas, no datos ingresados por el usuario.
         String sql = "SELECT MAX(CAST(SUBSTRING(codigo, 5) AS UNSIGNED)) FROM " + tabla;
         try (Connection cn = ConexionBD.abrir(); PreparedStatement ps = cn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {

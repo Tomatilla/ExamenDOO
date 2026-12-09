@@ -3,127 +3,147 @@
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.examen.controller.FotoLumenController">
+<BorderPane styleClass="vista" prefHeight="760.0" prefWidth="1120.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.examen.controller.FotoLumenController">
+
+    <!-- ===== encabezado ===== -->
     <top>
-        <VBox prefWidth="880.0" BorderPane.alignment="CENTER">
+        <HBox alignment="CENTER_LEFT" styleClass="encabezado">
             <children>
-                <Label prefHeight="27.0" prefWidth="105.0" text="Foto Lumen">
-                    <font>
-                        <Font name="System Bold" size="18.0" />
-                    </font>
-                </Label>
-                <Label text="Estudio Fotografico - Tabla de solicitudes" />
-                <GridPane hgap="20.0" prefWidth="960.0">
-                    <columnConstraints>
-                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="289.0" minWidth="10.0" prefWidth="158.0" />
-                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="373.0" minWidth="10.0" prefWidth="95.0" />
-                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="601.0" minWidth="10.0" prefWidth="598.0" />
-                    </columnConstraints>
-                    <rowConstraints>
-                        <RowConstraints />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                    </rowConstraints>
+                <VBox spacing="2.0">
                     <children>
-                        <TextField fx:id="txtBuscar" GridPane.rowIndex="2" />
-                        <Label text="Busqueda Por Codigo:" GridPane.rowIndex="1" />
-                        <Label text="Cliente:" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                        <ComboBox fx:id="cmbBusCliente" prefHeight="25.0" prefWidth="141.0" promptText="Todos" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                        <HBox spacing="10.0" GridPane.columnIndex="2" GridPane.rowIndex="2">
-                            <children>
-                                <Button fx:id="btnBuscar" mnemonicParsing="false" onAction="#buscar" text="Buscar" />
-                                <Button fx:id="btnVerTodo" mnemonicParsing="false" onAction="#verTodo" text="Ver todo" />
-                            </children>
-                        </HBox>
+                        <Label styleClass="titulo-app" text="Foto Lumen" />
+                        <Label styleClass="subtitulo-app" text="Estudio fotográfico  ·  Gestión de solicitudes" />
                     </children>
-                    <padding>
-                        <Insets top="20.0" />
-                    </padding>
-                </GridPane>
-                <Separator prefWidth="200.0">
-                    <padding>
-                        <Insets bottom="5.0" left="5.0" right="5.0" top="10.0" />
-                    </padding>
-                </Separator>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS" />
+                <Button minWidth="-Infinity" fx:id="btnClientes" mnemonicParsing="false" onAction="#irAClientes" styleClass="boton-encabezado" text="Gestionar clientes  →" />
+            </children>
+        </HBox>
+    </top>
+
+    <!-- ===== Formulario ===== -->
+    <left>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="410.0" styleClass="panel-lateral" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets bottom="0.0" left="20.0" right="0.0" top="20.0" />
+            </BorderPane.margin>
+            <content>
+                <VBox spacing="12.0" styleClass="tarjeta">
+                    <children>
+                        <Label styleClass="seccion-titulo" text="Cliente" />
+                        <GridPane hgap="12.0" vgap="8.0">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="78.0" prefWidth="78.0" />
+                                <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" />
+                            </columnConstraints>
+                            <children>
+                                <Label styleClass="etiqueta" text="Existente" />
+                                <ComboBox fx:id="cmbCliente" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" />
+                                <Label styleClass="etiqueta" text="Código" GridPane.rowIndex="1" />
+                                <TextField fx:id="txtCodigoCli" promptText="ej: ENT-0001" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                <Label styleClass="etiqueta" text="Nombre" GridPane.rowIndex="2" />
+                                <TextField fx:id="txtNombreCli" promptText="Nombre" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                <Label styleClass="etiqueta" text="Correo" GridPane.rowIndex="3" />
+                                <TextField fx:id="txtCorreoCli" promptText="Correo" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                            </children>
+                        </GridPane>
+
+                        <Separator />
+
+                        <Label styleClass="seccion-titulo" text="Solicitud" />
+                        <GridPane hgap="12.0" vgap="8.0">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="78.0" prefWidth="78.0" />
+                                <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" />
+                            </columnConstraints>
+                            <children>
+                                <Label styleClass="etiqueta" text="Tipo" />
+                                <ComboBox fx:id="cmbTipo" maxWidth="1.7976931348623157E308" promptText="Tipo" GridPane.columnIndex="1" />
+                                <Label styleClass="etiqueta" text="Código" GridPane.rowIndex="1" />
+                                <TextField fx:id="txtCodigo" promptText="ej: FOT-0001" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                <Label styleClass="etiqueta" text="Descripción" GridPane.rowIndex="2" />
+                                <TextField fx:id="txtDescripcion" promptText="Descripción" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                <Label styleClass="etiqueta" text="Sesiones" GridPane.rowIndex="3" />
+                                <TextField fx:id="txtSesiones" promptText="Sesiones" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                <Label styleClass="etiqueta" text="Estado" GridPane.rowIndex="4" />
+                                <TextField fx:id="txtEstado" promptText="Pendiente / En proceso / Finalizada" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                <Label fx:id="lblPersonas" styleClass="etiqueta" text="Personas" GridPane.rowIndex="5" />
+                                <TextField fx:id="txtPersonas" promptText="Personas" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                <Label fx:id="lblFondo" styleClass="etiqueta" text="Fondo" GridPane.rowIndex="6" />
+                                <TextField fx:id="txtFondo" promptText="Simple / Especial" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                                <Label fx:id="lblEscala" styleClass="etiqueta" text="Escala" GridPane.rowIndex="7" />
+                                <TextField fx:id="txtEscala" promptText="Pequeña / Grande" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                                <Label fx:id="lblEdicion" styleClass="etiqueta" text="Edición" GridPane.rowIndex="8" />
+                                <TextField fx:id="txtEdicion" promptText="Básica / Avanzada" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+                            </children>
+                        </GridPane>
+                    </children>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </left>
+
+    <!-- ===== busqueda===== -->
+    <center>
+        <VBox spacing="16.0" styleClass="tarjeta" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets bottom="0.0" left="20.0" right="20.0" top="20.0" />
+            </BorderPane.margin>
+            <children>
+                <Label styleClass="seccion-titulo" text="Solicitudes registradas" />
+                <HBox alignment="BOTTOM_LEFT" spacing="12.0">
+                    <children>
+                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label styleClass="etiqueta" text="Búsqueda por código" />
+                                <TextField fx:id="txtBuscar" minWidth="110.0" promptText="ej: FOT-0001" />
+                            </children>
+                        </VBox>
+                        <VBox spacing="5.0">
+                            <children>
+                                <Label styleClass="etiqueta" text="Cliente" />
+                                <ComboBox fx:id="cmbBusCliente" minWidth="-Infinity" prefWidth="200.0" promptText="Todos" />
+                            </children>
+                        </VBox>
+                        <Button minWidth="-Infinity" fx:id="btnBuscar" mnemonicParsing="false" onAction="#buscar" styleClass="boton-primario" text="Buscar" />
+                        <Button minWidth="-Infinity" fx:id="btnVerTodo" mnemonicParsing="false" onAction="#verTodo" styleClass="boton-secundario" text="Ver todo" />
+                    </children>
+                </HBox>
+                <TableView fx:id="tablaReservas" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colCodigo" minWidth="90.0" prefWidth="95.0" text="Código" />
+                        <TableColumn fx:id="colTipo" minWidth="80.0" prefWidth="90.0" text="Tipo" />
+                        <TableColumn fx:id="colCliente" minWidth="120.0" prefWidth="160.0" text="Cliente" />
+                        <TableColumn fx:id="colEstado" minWidth="90.0" prefWidth="100.0" text="Estado" />
+                        <TableColumn fx:id="colValor" minWidth="100.0" prefWidth="120.0" styleClass="columna-numerica" text="Valor calculado" />
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                    </columnResizePolicy>
+                </TableView>
+                <HBox alignment="CENTER_LEFT" spacing="16.0">
+                    <children>
+                        <Label styleClass="leyenda, leyenda-pendiente" text="Pendiente" />
+                        <Label styleClass="leyenda, leyenda-proceso" text="En proceso" />
+                        <Label styleClass="leyenda, leyenda-finalizada" text="Finalizada" />
+                    </children>
+                </HBox>
             </children>
         </VBox>
-    </top>
-    <center>
-        <TableView fx:id="tablaReservas" prefHeight="493.0" prefWidth="619.0" BorderPane.alignment="CENTER">
-            <columns>
-                <TableColumn fx:id="colCodigo" prefWidth="75.0" text="Codigo" />
-                <TableColumn fx:id="colTipo" prefWidth="75.0" text="Tipo" />
-                <TableColumn fx:id="colCliente" prefWidth="75.0" text="Cliente" />
-                <TableColumn fx:id="colEstado" prefWidth="75.0" text="Estado" />
-                <TableColumn fx:id="colValor" minWidth="-1.0" prefWidth="124.0" text="Valor Calculado" />
-            </columns>
-        </TableView>
     </center>
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-    </padding>
-    <left>
-        <GridPane hgap="20.0" prefHeight="493.0" prefWidth="391.0" BorderPane.alignment="CENTER">
-            <columnConstraints>
-                <ColumnConstraints halignment="RIGHT" hgrow="SOMETIMES" maxWidth="217.0" minWidth="10.0" prefWidth="52.0" />
-                <ColumnConstraints hgrow="SOMETIMES" maxWidth="359.0" minWidth="10.0" prefWidth="239.0" />
-            </columnConstraints>
-            <rowConstraints>
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-            </rowConstraints>
-            <children>
-                <Label text="Cliente" />
-                <Label text="Solicitud" GridPane.rowIndex="5" />
-                <ComboBox fx:id="cmbCliente" prefWidth="150.0" GridPane.columnIndex="1" />
-                <ComboBox fx:id="cmbTipo" prefWidth="150.0" promptText="Tipo" GridPane.columnIndex="1" GridPane.rowIndex="5" />
-                <TextField fx:id="txtCodigoCli" promptText="Codigo  ej: &quot;ENT-0001&quot;" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                <TextField fx:id="txtNombreCli" promptText="Nombre" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                <TextField fx:id="txtCorreoCli" promptText="Correo" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                <TextField fx:id="txtCodigo" promptText="Codigo ej: &quot;FOT-0001&quot;" GridPane.columnIndex="1" GridPane.rowIndex="6" />
-                <TextField fx:id="txtDescripcion" promptText="Descripcion" GridPane.columnIndex="1" GridPane.rowIndex="7" />
-                <TextField fx:id="txtSesiones" promptText="Sesiones" GridPane.columnIndex="1" GridPane.rowIndex="8" />
-                <TextField fx:id="txtEstado" promptText="Estado (Pendiente / En proceso / Finalizada)" GridPane.columnIndex="1" GridPane.rowIndex="9" />
-                <TextField fx:id="txtPersonas" promptText="Personas" GridPane.columnIndex="1" GridPane.rowIndex="11" />
-                <TextField fx:id="txtFondo" promptText="Fondo (Simple / Especial)" GridPane.columnIndex="1" GridPane.rowIndex="12" />
-                <TextField fx:id="txtEscala" promptText="Escala (Pequeña / Grande)" GridPane.columnIndex="1" GridPane.rowIndex="13" />
-                <TextField fx:id="txtEdicion" promptText="Edición (Básica / Avanzada)" GridPane.columnIndex="1" GridPane.rowIndex="14" />
-                <Separator prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-                <Separator prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="10" />
-            </children>
-            <padding>
-                <Insets right="20.0" />
-            </padding>
-        </GridPane>
-    </left>
+
+    <!-- =====acciones ===== -->
     <bottom>
-        <HBox alignment="CENTER_LEFT" prefHeight="0.0" prefWidth="960.0" spacing="20.0" BorderPane.alignment="CENTER">
+        <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="barra-acciones">
             <children>
-                <Button fx:id="btnRegistrar" mnemonicParsing="false" onAction="#registrarReserva" prefHeight="25.0" prefWidth="75.0" text="Registrar" />
-                <Button fx:id="btnEditar" mnemonicParsing="false" onAction="#editarReserva" text="Editar" />
-                <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#eliminarReserva" text="Eliminar" />
-                <Button fx:id="btnLimpiar" mnemonicParsing="false" onAction="#limpiarFormulario" text="Limpiar" />
+                <Button minWidth="-Infinity" fx:id="btnRegistrar" mnemonicParsing="false" onAction="#registrarReserva" styleClass="boton-primario" text="Registrar" />
+                <Button minWidth="-Infinity" fx:id="btnEditar" mnemonicParsing="false" onAction="#editarReserva" styleClass="boton-secundario" text="Editar" />
+                <Button minWidth="-Infinity" fx:id="btnEliminar" mnemonicParsing="false" onAction="#eliminarReserva" styleClass="boton-peligro" text="Eliminar" />
+                <Button minWidth="-Infinity" fx:id="btnLimpiar" mnemonicParsing="false" onAction="#limpiarFormulario" styleClass="boton-secundario" text="Limpiar" />
                 <Region HBox.hgrow="ALWAYS" />
-                <Label fx:id="lblCantidad" text="Solicitudes: 0" />
+                <Label fx:id="lblCantidad" styleClass="contador" text="Solicitudes: 0" />
             </children>
-            <padding>
-                <Insets top="20.0" />
-            </padding>
         </HBox>
     </bottom>
 </BorderPane>

@@ -1,16 +1,15 @@
 package cl.duoc.examen;
 
+import cl.duoc.examen.navigation.Navegador;
+import cl.duoc.examen.repository.FotoLumenRepository;
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-public class Launcher extends Application{
+public class Launcher extends Application {
     @Override
-    public void start(Stage primaryStage) throws Exception {
-        FXMLLoader loader=new FXMLLoader(Launcher.class.getResource("/cl/duoc/examen/tabla.fxml"));
-        Scene scene=new Scene(loader.load());
-        scene.getStylesheets().add(Launcher.class.getResource("/cl/duoc/examen/estilo.css").toExternalForm());
-        primaryStage.setScene(scene);primaryStage.setTitle("Foto Lumen - estudio fotografico");primaryStage.show();
+    public void start(Stage primaryStage) {
+        // Un unico repository compartido por todas las vistas, tengo sueño.
+        Navegador navegador = new Navegador(primaryStage, new FotoLumenRepository());
+        navegador.iniciar();
     }
 }

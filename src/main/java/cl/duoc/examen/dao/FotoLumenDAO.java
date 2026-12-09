@@ -7,9 +7,22 @@ import java.util.List;
 public interface FotoLumenDAO {
     List<Cliente> listarClientes() throws PersistenciaException;
 
+    void insertarCliente(Cliente c) throws PersistenciaException;
+
+    void actualizarCliente(Cliente c) throws PersistenciaException;
+
+    void eliminarCliente(String codigo) throws PersistenciaException;
+
+    boolean existeCodigoCliente(String codigo) throws PersistenciaException;
+
+    int contarReservasDeCliente(String codigoCliente) throws PersistenciaException;
+
     List<ReservaFoto> listarReservas() throws PersistenciaException;
 
-    void insertarCliente(Cliente c) throws PersistenciaException;
+    /**
+     * sobrecaarga
+     */
+    List<ReservaFoto> listarReservas(String codigoCliente) throws PersistenciaException;
 
     void insertarReserva(ReservaFoto r) throws PersistenciaException;
 

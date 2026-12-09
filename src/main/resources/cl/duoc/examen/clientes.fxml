@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane styleClass="vista" prefHeight="760.0" prefWidth="1120.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.examen.controller.ClienteController">
+
+    <!-- ===== Encabezado ===== -->
+    <top>
+        <HBox alignment="CENTER_LEFT" styleClass="encabezado">
+            <children>
+                <VBox spacing="2.0">
+                    <children>
+                        <Label styleClass="titulo-app" text="Gestión de clientes" />
+                        <Label styleClass="subtitulo-app" text="Foto Lumen  ·  Registro, actualización y eliminación" />
+                    </children>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS" />
+                <Button minWidth="-Infinity" fx:id="btnVolver" mnemonicParsing="false" onAction="#volver" styleClass="boton-encabezado" text="←  Volver a solicitudes" />
+            </children>
+        </HBox>
+    </top>
+
+    <!-- =====formulario del clientes ===== -->
+    <left>
+        <VBox prefWidth="440.0" spacing="14.0" styleClass="tarjeta" BorderPane.alignment="TOP_LEFT">
+            <BorderPane.margin>
+                <Insets bottom="0.0" left="20.0" right="0.0" top="20.0" />
+            </BorderPane.margin>
+            <children>
+                <Label fx:id="lblModo" styleClass="seccion-titulo" text="Nuevo cliente" />
+                <GridPane hgap="12.0" vgap="10.0">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="70.0" prefWidth="70.0" />
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" />
+                    </columnConstraints>
+                    <children>
+                        <Label styleClass="etiqueta" text="Código" />
+                        <TextField fx:id="txtCodigo" promptText="ej: ENT-0001" GridPane.columnIndex="1" />
+                        <Label styleClass="etiqueta" text="Nombre" GridPane.rowIndex="1" />
+                        <TextField fx:id="txtNombre" promptText="Nombre completo" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Label styleClass="etiqueta" text="Correo" GridPane.rowIndex="2" />
+                        <TextField fx:id="txtCorreo" promptText="correo@dominio.cl" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                    </children>
+                </GridPane>
+                <Label fx:id="lblResumen" styleClass="resumen" text="Selecciona un cliente para ver su resumen." wrapText="true" />
+                <Separator />
+                <FlowPane hgap="10.0" vgap="10.0">
+                    <children>
+                        <Button minWidth="-Infinity" fx:id="btnRegistrar" mnemonicParsing="false" onAction="#registrarCliente" styleClass="compacto, boton-primario" text="Registrar" />
+                        <Button minWidth="-Infinity" fx:id="btnActualizar" mnemonicParsing="false" onAction="#actualizarCliente" styleClass="compacto, boton-secundario" text="Actualizar" />
+                        <Button minWidth="-Infinity" fx:id="btnEliminar" mnemonicParsing="false" onAction="#eliminarCliente" styleClass="compacto, boton-peligro" text="Eliminar" />
+                        <Button minWidth="-Infinity" fx:id="btnLimpiar" mnemonicParsing="false" onAction="#limpiarFormulario" styleClass="compacto, boton-secundario" text="Limpiar" />
+                    </children>
+                </FlowPane>
+                <Label styleClass="ayuda" text="Un cliente con solicitudes no puede eliminarse: elimina o reasigna primero sus solicitudes." wrapText="true" />
+            </children>
+        </VBox>
+    </left>
+
+    <!-- ===== tabla de clientes ===== -->
+    <center>
+        <VBox spacing="16.0" styleClass="tarjeta" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets bottom="0.0" left="20.0" right="20.0" top="20.0" />
+            </BorderPane.margin>
+            <children>
+                <Label styleClass="seccion-titulo" text="Clientes registrados" />
+                <VBox spacing="5.0">
+                    <children>
+                        <Label styleClass="etiqueta" text="Buscar por código, nombre o correo" />
+                        <TextField fx:id="txtBuscar" maxWidth="360.0" promptText="Buscar cliente" />
+                    </children>
+                </VBox>
+                <TableView fx:id="tablaClientes" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colCodigo" minWidth="90.0" prefWidth="95.0" text="Código" />
+                        <TableColumn fx:id="colNombre" minWidth="140.0" prefWidth="180.0" text="Nombre" />
+                        <TableColumn fx:id="colCorreo" minWidth="160.0" prefWidth="210.0" text="Correo" />
+                        <TableColumn fx:id="colSolicitudes" minWidth="90.0" prefWidth="100.0" styleClass="columna-numerica" text="Solicitudes" />
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                    </columnResizePolicy>
+                </TableView>
+            </children>
+        </VBox>
+    </center>
+
+    <!-- ===== barra de acciones ===== -->
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="barra-acciones">
+            <children>
+                <Button minWidth="-Infinity" fx:id="btnVerSolicitudes" mnemonicParsing="false" onAction="#verSolicitudes" styleClass="boton-secundario" text="Ver solicitudes del cliente" />
+                <Button minWidth="-Infinity" fx:id="btnNuevaSolicitud" mnemonicParsing="false" onAction="#nuevaSolicitud" styleClass="boton-secundario" text="Crear solicitud para el cliente" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label fx:id="lblCantidad" styleClass="contador" text="Clientes: 0" />
+            </children>
+        </HBox>
+    </bottom>
+</BorderPane>
