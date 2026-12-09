@@ -1,5 +1,6 @@
 package cl.duoc.examen.controller;
 
+import cl.duoc.examen.Launcher;
 import cl.duoc.examen.dao.FotoLumenDAO;
 import cl.duoc.examen.dao.MySQLFotoLumenDAO;
 import cl.duoc.examen.model.Cliente;

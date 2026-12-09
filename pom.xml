@@ -42,7 +42,6 @@
             <artifactId>mysql-connector-j</artifactId>
             <version>9.2.0</version>
         </dependency>
-
     </dependencies>
 
     <build>
@@ -65,7 +64,7 @@
                     <execution>
                         <id>default-cli</id>
                         <configuration>
-                            <mainClass>/cl.duoc.examen/cl.duoc.examen.Launcher</mainClass>
+                            <mainClass>cl.duoc.examen/cl.duoc.examen.Launcher</mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
                             <jlinkImageName>app</jlinkImageName>

@@ -4,6 +4,8 @@ module cl.duoc.examen {
     requires java.sql;
     requires java.compiler;
 
+
+
     opens cl.duoc.examen.controller to javafx.fxml;
     exports cl.duoc.examen;
 }

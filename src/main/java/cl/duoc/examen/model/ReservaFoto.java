@@ -46,7 +46,7 @@ public abstract class ReservaFoto implements Resumible {
 
     public void setEstado(String estado) {
         if (!PENDIENTE.equals(estado) && !EN_PROCESO.equals(estado) && !FINALIZADA.equals(estado)) {
-            throw new IllegalArgumentException("Selecciona un estado válido.");
+            throw new IllegalArgumentException("Selecciona un estado válido. (Pendiente / En proceso / Finalizada)");
         }
         this.estado = estado;
     }
