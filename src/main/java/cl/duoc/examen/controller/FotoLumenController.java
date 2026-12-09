@@ -1,67 +1,142 @@
 package cl.duoc.examen.controller;
 
-import cl.duoc.examen.Launcher;
 import cl.duoc.examen.dao.FotoLumenDAO;
 import cl.duoc.examen.dao.MySQLFotoLumenDAO;
 import cl.duoc.examen.model.Cliente;
 import cl.duoc.examen.model.Producto;
 import cl.duoc.examen.model.ReservaFoto;
 import cl.duoc.examen.model.Retrato;
+import javafx.application.Platform;
+import javafx.beans.binding.BooleanBinding;
+import javafx.beans.property.ReadOnlyObjectWrapper;
+import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
-import javafx.event.ActionEvent;
+import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.scene.layout.GridPane;
-import javafx.geometry.Insets;
-import javafx.util.StringConverter;
 
+import java.text.Normalizer;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Controlador de la pantalla principal
+/*** Controlador de la pantalla principal
  * Se comunica directamente con el dao, sin utilizar repository
  * Favor de no volver a cambiar el nombre del dao/DAO
+ *
  */
 public class FotoLumenController {
 
-    @FXML private TextField txtBuscar;
-    @FXML private TableView<ReservaFoto> tablaReservas;
-    @FXML private TableColumn<ReservaFoto, String> colCodigo;
-    @FXML private TableColumn<ReservaFoto, String> colTipo;
-    @FXML private TableColumn<ReservaFoto, String> colCliente;
-    @FXML private TableColumn<ReservaFoto, String> colEstado;
-    @FXML private TableColumn<ReservaFoto, Integer> colValor;
-    @FXML private Button btnRegistrar;
-    @FXML private Button btnEditar;
-    @FXML private Button btnEliminar;
-    @FXML private Label lblCantidad;
+    private static final String TIPO_RETRATO = "Retrato";
+    private static final String TIPO_PRODUCTO = "Producto";
+    private static final int LIMITE_SOLICITUDES_POR_CLIENTE = 5;
+
+    @FXML
+    private TextField txtBuscar;
+    @FXML
+    private ComboBox<Cliente> cmbBusCliente;
+    @FXML
+    private Button btnBuscar;
+    @FXML
+    private Button btnVerTodo;
+
+    @FXML
+    private TableView<ReservaFoto> tablaReservas;
+    @FXML
+    private TableColumn<ReservaFoto, String> colCodigo;
+    @FXML
+    private TableColumn<ReservaFoto, String> colTipo;
+    @FXML
+    private TableColumn<ReservaFoto, String> colCliente;
+    @FXML
+    private TableColumn<ReservaFoto, String> colEstado;
+    @FXML
+    private TableColumn<ReservaFoto, Integer> colValor;
+
+    @FXML
+    private ComboBox<Cliente> cmbCliente;
+    @FXML
+    private TextField txtCodigoCli;
+    @FXML
+    private TextField txtNombreCli;
+    @FXML
+    private TextField txtCorreoCli;
+
+    @FXML
+    private ComboBox<String> cmbTipo;
+    @FXML
+    private TextField txtCodigo;
+    @FXML
+    private TextField txtDescripcion;
+    @FXML
+    private TextField txtSesiones;
+    @FXML
+    private TextField txtEstado;
+    @FXML
+    private TextField txtPersonas;
+    @FXML
+    private TextField txtFondo;
+    @FXML
+    private TextField txtEscala;
+    @FXML
+    private TextField txtEdicion;
+
+    @FXML
+    private Button btnRegistrar;
+    @FXML
+    private Button btnEditar;
+    @FXML
+    private Button btnEliminar;
+    @FXML
+    private Button btnLimpiar;
+    @FXML
+    private Label lblCantidad;
 
     private final FotoLumenDAO dao = new MySQLFotoLumenDAO();
     private final ObservableList<ReservaFoto> reservas = FXCollections.observableArrayList();
     private FilteredList<ReservaFoto> reservasFiltradas;
 
+    private ReservaFoto reservaEnEdicion;
+
     @FXML
     public void initialize() {
+        configurarCombos();
         configurarTabla();
         configurarBusqueda();
         configurarBotones();
-        cargarReservas();
+        try {
+            cargarClientes();
+            cargarReservas();
+        } catch (RuntimeException e) {
+            String detalle = detalle(e);
+            Platform.runLater(() -> mostrarError("No se pudieron cargar los datos", detalle));
+        }
+        limpiarFormulario();
+    }
+
+    private void configurarCombos() {
+        cmbTipo.setItems(FXCollections.observableArrayList(TIPO_RETRATO, TIPO_PRODUCTO));
+        cmbTipo.valueProperty().addListener((obs, anterior, nuevo) -> actualizarCamposSegunTipo());
+
+        configurarCeldasCliente(cmbCliente, "Existente (o nuevo abajo)");
+        configurarCeldasCliente(cmbBusCliente, "Todos");
+
+        cmbCliente.valueProperty().addListener((obs, anterior, elegido) -> alElegirCliente(elegido));
+        cmbBusCliente.valueProperty().addListener((obs, anterior, nuevo) -> aplicarFiltro());
     }
 
     private void configurarTabla() {
         colCodigo.setCellValueFactory(dato ->
-                new javafx.beans.property.ReadOnlyStringWrapper(dato.getValue().getCodigo()));
+                new ReadOnlyStringWrapper(dato.getValue().getCodigo()));
         colTipo.setCellValueFactory(dato ->
-                new javafx.beans.property.ReadOnlyStringWrapper(dato.getValue().getTipo()));
+                new ReadOnlyStringWrapper(dato.getValue().getTipo()));
         colCliente.setCellValueFactory(dato ->
-                new javafx.beans.property.ReadOnlyStringWrapper(dato.getValue().getCliente().getNombre()));
+                new ReadOnlyStringWrapper(dato.getValue().getCliente().getNombre()));
         colEstado.setCellValueFactory(dato ->
-                new javafx.beans.property.ReadOnlyStringWrapper(dato.getValue().getEstado()));
+                new ReadOnlyStringWrapper(dato.getValue().getEstado()));
         colValor.setCellValueFactory(dato ->
-                new javafx.beans.property.ReadOnlyObjectWrapper<>(dato.getValue().calcularValor()));
+                new ReadOnlyObjectWrapper<>(dato.getValue().calcularValor()));
         colValor.setCellFactory(columna -> new TableCell<ReservaFoto, Integer>() {
             @Override
             protected void updateItem(Integer valor, boolean vacio) {
@@ -70,51 +145,77 @@ public class FotoLumenController {
             }
         });
 
-        // I2: cada estado se muestra con un color de fila diferente.
-        tablaReservas.setRowFactory(tv -> new TableRow<ReservaFoto>() {
-            @Override
-            protected void updateItem(ReservaFoto reserva, boolean vacio) {
-                super.updateItem(reserva, vacio);
-                if (vacio || reserva == null) {
-                    setStyle("");
-                } else if (ReservaFoto.PENDIENTE.equals(reserva.getEstado())) {
-                    setStyle("-fx-background-color: #fff3cd;");
-                } else if (ReservaFoto.EN_PROCESO.equals(reserva.getEstado())) {
-                    setStyle("-fx-background-color: #dceeff;");
-                } else if (ReservaFoto.FINALIZADA.equals(reserva.getEstado())) {
-                    setStyle("-fx-background-color: #dff3e4;");
-                } else {
-                    setStyle("");
+        tablaReservas.setRowFactory(tv -> {
+            TableRow<ReservaFoto> fila = new TableRow<ReservaFoto>() {
+                @Override
+                protected void updateItem(ReservaFoto reserva, boolean vacio) {
+                    super.updateItem(reserva, vacio);
+                    pintarFila(this);
                 }
+            };
+            fila.selectedProperty().addListener((obs, anterior, nuevo) -> pintarFila(fila));
+            return fila;
+        });
+
+        tablaReservas.getSelectionModel().selectedItemProperty().addListener((obs, anterior, seleccionada) -> {
+            if (seleccionada != null) {
+                cargarEnFormulario(seleccionada);
+            } else if (reservaEnEdicion != null) {
+                limpiarFormulario();
             }
         });
     }
 
+    private void pintarFila(TableRow<ReservaFoto> fila) {
+        ReservaFoto reserva = fila.getItem();
+        if (fila.isEmpty() || reserva == null || fila.isSelected()) {
+            fila.setStyle("");
+        } else if (ReservaFoto.PENDIENTE.equals(reserva.getEstado())) {
+            fila.setStyle("-fx-background-color: #fff3cd;");
+        } else if (ReservaFoto.EN_PROCESO.equals(reserva.getEstado())) {
+            fila.setStyle("-fx-background-color: #dceeff;");
+        } else if (ReservaFoto.FINALIZADA.equals(reserva.getEstado())) {
+            fila.setStyle("-fx-background-color: #dff3e4;");
+        } else {
+            fila.setStyle("");
+        }
+    }
+
     private void configurarBusqueda() {
         reservasFiltradas = new FilteredList<>(reservas, reserva -> true);
-        tablaReservas.setItems(reservasFiltradas);
-        txtBuscar.textProperty().addListener((observable, anterior, nuevo) -> {
-            String texto = nuevo == null ? "" : nuevo.trim().toLowerCase();
-            reservasFiltradas.setPredicate(reserva -> texto.isEmpty()
-                    || reserva.getCodigo().toLowerCase().contains(texto)
-                    || reserva.getCliente().getNombre().toLowerCase().contains(texto));
-            actualizarCantidad();
-        });
+        SortedList<ReservaFoto> ordenadas = new SortedList<>(reservasFiltradas);
+        ordenadas.comparatorProperty().bind(tablaReservas.comparatorProperty());
+        tablaReservas.setItems(ordenadas);
+        txtBuscar.textProperty().addListener((obs, anterior, nuevo) -> aplicarFiltro());
     }
 
     private void configurarBotones() {
-        btnEditar.disableProperty().bind(tablaReservas.getSelectionModel().selectedItemProperty().isNull());
-        btnEliminar.disableProperty().bind(tablaReservas.getSelectionModel().selectedItemProperty().isNull());
+        BooleanBinding sinSeleccion = tablaReservas.getSelectionModel().selectedItemProperty().isNull();
+        btnEditar.disableProperty().bind(sinSeleccion);
+        btnEliminar.disableProperty().bind(sinSeleccion);
+        btnRegistrar.disableProperty().bind(sinSeleccion.not());
+    }
+
+    private void cargarClientes() {
+        List<Cliente> datos = dao.listarClientes();
+        String codigoFormulario = codigoDe(cmbCliente.getValue());
+        String codigoBusqueda = codigoDe(cmbBusCliente.getValue());
+        cmbCliente.setItems(FXCollections.observableArrayList(datos));
+        cmbBusCliente.setItems(FXCollections.observableArrayList(datos));
+        seleccionarPorCodigo(cmbCliente, codigoFormulario);
+        seleccionarPorCodigo(cmbBusCliente, codigoBusqueda);
     }
 
     private void cargarReservas() {
-        try {
-            List<ReservaFoto> datos = dao.listarReservas();
-            reservas.setAll(datos);
-            actualizarCantidad();
-        } catch (RuntimeException e) {
-            mostrarError("No se pudieron cargar las solicitudes", e.getMessage());
-        }
+        reservas.setAll(dao.listarReservas());
+        actualizarCantidad();
+    }
+
+    private void refrescarTodo() {
+        reservaEnEdicion = null;
+        cargarClientes();
+        cargarReservas();
+        limpiarFormulario();
     }
 
     private void actualizarCantidad() {
@@ -125,52 +226,62 @@ public class FotoLumenController {
     }
 
     @FXML
+    private void buscar() {
+        aplicarFiltro();
+    }
+
+    @FXML
+    private void verTodo() {
+        txtBuscar.clear();
+        cmbBusCliente.setValue(null);
+        aplicarFiltro();
+    }
+
+    private void aplicarFiltro() {
+        if (reservasFiltradas == null) return;
+        String texto = txtBuscar.getText() == null ? "" : txtBuscar.getText().trim().toLowerCase();
+        Cliente cliente = cmbBusCliente.getValue();
+        reservasFiltradas.setPredicate(reserva ->
+                (texto.isEmpty() || reserva.getCodigo().toLowerCase().contains(texto))
+                        && (cliente == null || reserva.getCliente().getCodigo().equals(cliente.getCodigo())));
+        actualizarCantidad();
+    }
+
+    @FXML
     private void registrarReserva() {
         try {
-            Optional<ReservaFoto> resultado = mostrarFormulario(null);
-            resultado.ifPresent(reserva -> {
-                try {
-                    validarLimiteR2(reserva, null);
-                    if (!existeClienteEnBD(reserva.getCliente().getCodigo())) {
-                        dao.insertarCliente(reserva.getCliente());
-                    }
-                    dao.insertarReserva(reserva);
-                    cargarReservas();
-                    mostrarInformacion("Solicitud registrada", "La solicitud se guardó correctamente.");
-                } catch (RuntimeException e) {
-                    mostrarError("No se pudo registrar la solicitud", e.getMessage());
-                }
-            });
+            Cliente cliente = leerCliente();
+            ReservaFoto reserva = leerReserva(cliente, null);
+            if (dao.existeCodigoReserva(reserva.getCodigo())) {
+                throw new IllegalArgumentException("Ya existe una solicitud con el código " + reserva.getCodigo() + ".");
+            }
+            validarLimiteR2(cliente.getCodigo(), null);
+            guardarClienteSiEsNuevo(cliente);
+            dao.insertarReserva(reserva);
+            refrescarTodo();
+            mostrarInformacion("Solicitud registrada", "La solicitud se guardó correctamente.");
         } catch (RuntimeException e) {
-            mostrarError("No se pudo abrir el formulario", e.getMessage());
+            mostrarError("No se pudo registrar la solicitud", detalle(e));
         }
     }
 
     @FXML
     private void editarReserva() {
-        ReservaFoto seleccionada = tablaReservas.getSelectionModel().getSelectedItem();
-        if (seleccionada == null) {
-            mostrarInformacion("Selecciona una solicitud", "Primero debes seleccionar una fila.");
+        if (reservaEnEdicion == null) {
+            mostrarInformacion("Selecciona una solicitud", "Primero debes seleccionar una fila de la tabla.");
             return;
         }
-
+        String codigoActual = reservaEnEdicion.getCodigo();
         try {
-            Optional<ReservaFoto> resultado = mostrarFormulario(seleccionada);
-            resultado.ifPresent(actualizada -> {
-                try {
-                    validarLimiteR2(actualizada, seleccionada.getCodigo());
-                    if (!existeClienteEnBD(actualizada.getCliente().getCodigo())) {
-                        dao.insertarCliente(actualizada.getCliente());
-                    }
-                    dao.actualizarReserva(actualizada);
-                    cargarReservas();
-                    mostrarInformacion("Solicitud actualizada", "Los cambios se guardaron correctamente.");
-                } catch (RuntimeException e) {
-                    mostrarError("No se pudo actualizar la solicitud", e.getMessage());
-                }
-            });
+            Cliente cliente = leerCliente();
+            ReservaFoto actualizada = leerReserva(cliente, codigoActual);
+            validarLimiteR2(cliente.getCodigo(), codigoActual);
+            guardarClienteSiEsNuevo(cliente);
+            dao.actualizarReserva(actualizada);
+            refrescarTodo();
+            mostrarInformacion("Solicitud actualizada", "Los cambios se guardaron correctamente.");
         } catch (RuntimeException e) {
-            mostrarError("No se pudo abrir el formulario", e.getMessage());
+            mostrarError("No se pudo actualizar la solicitud", detalle(e));
         }
     }
 
@@ -178,7 +289,7 @@ public class FotoLumenController {
     private void eliminarReserva() {
         ReservaFoto seleccionada = tablaReservas.getSelectionModel().getSelectedItem();
         if (seleccionada == null) {
-            mostrarInformacion("Selecciona una solicitud", "Primero debes seleccionar una fila.");
+            mostrarInformacion("Selecciona una solicitud", "Primero debes seleccionar una fila de la tabla.");
             return;
         }
 
@@ -190,195 +301,230 @@ public class FotoLumenController {
         if (respuesta.isPresent() && respuesta.get() == ButtonType.OK) {
             try {
                 dao.eliminarReserva(seleccionada.getCodigo());
-                cargarReservas();
+                refrescarTodo();
                 mostrarInformacion("Solicitud eliminada", "La solicitud fue eliminada.");
             } catch (RuntimeException e) {
-                mostrarError("No se pudo eliminar la solicitud", e.getMessage());
+                mostrarError("No se pudo eliminar la solicitud", detalle(e));
             }
         }
     }
 
-    private Optional<ReservaFoto> mostrarFormulario(ReservaFoto existente) {
-        Dialog<ReservaFoto> dialogo = new Dialog<>();
-        dialogo.setTitle(existente == null ? "Registrar solicitud" : "Editar solicitud");
-        dialogo.setHeaderText(existente == null ? "Ingresa los datos de la solicitud" :
-                "Modifica los datos. El código no se puede cambiar.");
-        ButtonType botonGuardar = new ButtonType("Guardar", ButtonBar.ButtonData.OK_DONE);
-        dialogo.getDialogPane().getButtonTypes().addAll(botonGuardar, ButtonType.CANCEL);
+    @FXML
+    private void limpiarFormulario() {
+        reservaEnEdicion = null;
+        tablaReservas.getSelectionModel().clearSelection();
 
-        GridPane formulario = new GridPane();
-        formulario.setHgap(10);
-        formulario.setVgap(8);
-        formulario.setPadding(new Insets(12));
+        cmbCliente.setValue(null);
+        txtCodigoCli.setText(codigoSugerido(true));
+        txtNombreCli.clear();
+        txtCorreoCli.clear();
+        txtCodigoCli.setDisable(false);
+        txtNombreCli.setDisable(false);
+        txtCorreoCli.setDisable(false);
 
-        TextField txtCodigo = new TextField(existente == null ? siguienteCodigoReserva() : existente.getCodigo());
-        txtCodigo.setEditable(false);
-        ComboBox<String> cmbTipo = new ComboBox<>(FXCollections.observableArrayList("Retrato", "Producto"));
-        cmbTipo.setMaxWidth(Double.MAX_VALUE);
-        ComboBox<Cliente> cmbCliente = new ComboBox<>();
-        cmbCliente.setMaxWidth(Double.MAX_VALUE);
-        cmbCliente.setItems(FXCollections.observableArrayList(dao.listarClientes()));
-        cmbCliente.setConverter(new StringConverter<Cliente>() {
-            @Override public String toString(Cliente cliente) {
-                return cliente == null ? "" : cliente.getCodigo() + " - " + cliente.getNombre();
-            }
-            @Override public Cliente fromString(String texto) { return null; }
-        });
-        CheckBox chkNuevoCliente = new CheckBox("Registrar un cliente nuevo");
-        TextField txtNombre = new TextField();
-        TextField txtCorreo = new TextField();
-        TextField txtDescripcion = new TextField();
-        TextField txtSesiones = new TextField();
-        ComboBox<String> cmbEstado = new ComboBox<>(FXCollections.observableArrayList(
-                ReservaFoto.PENDIENTE, ReservaFoto.EN_PROCESO, ReservaFoto.FINALIZADA));
-        TextField txtPersonas = new TextField();
-        ComboBox<String> cmbFondo = new ComboBox<>(FXCollections.observableArrayList(
-                Retrato.FONDO_SIMPLE, Retrato.FONDO_ESPECIAL));
-        ComboBox<String> cmbEscala = new ComboBox<>(FXCollections.observableArrayList(
-                Producto.ESCALA_PEQUENA, Producto.ESCALA_GRANDE));
-        ComboBox<String> cmbEdicion = new ComboBox<>(FXCollections.observableArrayList(
-                Producto.EDICION_BASICA, Producto.EDICION_AVANZADA));
-
-        int fila = 0;
-        formulario.addRow(fila++, new Label("Código:"), txtCodigo);
-        formulario.addRow(fila++, new Label("Tipo:"), cmbTipo);
-        formulario.addRow(fila++, new Label("Cliente:"), cmbCliente);
-        formulario.add(chkNuevoCliente, 1, fila++);
-        formulario.addRow(fila++, new Label("Nombre cliente:"), txtNombre);
-        formulario.addRow(fila++, new Label("Correo cliente:"), txtCorreo);
-        formulario.addRow(fila++, new Label("Descripción:"), txtDescripcion);
-        formulario.addRow(fila++, new Label("Sesiones:"), txtSesiones);
-        formulario.addRow(fila++, new Label("Estado:"), cmbEstado);
-        formulario.addRow(fila++, new Label("Personas (retrato):"), txtPersonas);
-        formulario.addRow(fila++, new Label("Fondo (retrato):"), cmbFondo);
-        formulario.addRow(fila++, new Label("Escala (producto):"), cmbEscala);
-        formulario.addRow(fila, new Label("Edición (producto):"), cmbEdicion);
-
-        Runnable actualizarCampos = () -> {
-            boolean retrato = "Retrato".equals(cmbTipo.getValue());
-            txtPersonas.setDisable(!retrato);
-            cmbFondo.setDisable(!retrato);
-            cmbEscala.setDisable(retrato);
-            cmbEdicion.setDisable(retrato);
-        };
-        cmbTipo.valueProperty().addListener((obs, anterior, nuevo) -> actualizarCampos.run());
-        chkNuevoCliente.selectedProperty().addListener((obs, anterior, nuevo) -> {
-            cmbCliente.setDisable(nuevo);
-            txtNombre.setDisable(!nuevo);
-            txtCorreo.setDisable(!nuevo);
-        });
-
-        if (existente == null) {
-            cmbTipo.setValue("Retrato");
-            cmbEstado.setValue(ReservaFoto.PENDIENTE);
-            txtSesiones.setText("1");
-            txtPersonas.setText("1");
-            cmbFondo.setValue(Retrato.FONDO_SIMPLE);
-            cmbEscala.setValue(Producto.ESCALA_PEQUENA);
-            cmbEdicion.setValue(Producto.EDICION_BASICA);
-        } else {
-            cmbTipo.setValue(existente.getTipo());
-            cmbEstado.setValue(existente.getEstado());
-            txtDescripcion.setText(existente.getDescripcion());
-            txtSesiones.setText(String.valueOf(existente.getSesiones()));
-            for (Cliente cliente : cmbCliente.getItems()) {
-                if (cliente.getCodigo().equals(existente.getCliente().getCodigo())) {
-                    cmbCliente.setValue(cliente);
-                    break;
-                }
-            }
-            if (existente instanceof Retrato) {
-                Retrato retrato = (Retrato) existente;
-                txtPersonas.setText(String.valueOf(retrato.getPersonas()));
-                cmbFondo.setValue(retrato.getFondo());
-            } else if (existente instanceof Producto) {
-                Producto producto = (Producto) existente;
-                cmbEscala.setValue(producto.getEscala());
-                cmbEdicion.setValue(producto.getEdicion());
-            }
-        }
-        txtNombre.setDisable(true);
-        txtCorreo.setDisable(true);
-        actualizarCampos.run();
-        dialogo.getDialogPane().setContent(formulario);
-        dialogo.getDialogPane().setPrefWidth(470);
-
-        final ReservaFoto[] candidato = new ReservaFoto[1];
-        Button boton = (Button) dialogo.getDialogPane().lookupButton(botonGuardar);
-        boton.addEventFilter(ActionEvent.ACTION, evento -> {
-            try {
-                candidato[0] = construirReserva(existente, txtCodigo, cmbTipo, cmbCliente,
-                        chkNuevoCliente, txtNombre, txtCorreo, txtDescripcion, txtSesiones,
-                        cmbEstado, txtPersonas, cmbFondo, cmbEscala, cmbEdicion);
-            } catch (RuntimeException e) {
-                mostrarError("Revisa los datos", e.getMessage());
-                evento.consume();
-            }
-        });
-        dialogo.setResultConverter(botonPresionado -> {
-            if (botonPresionado == botonGuardar && candidato[0] != null) {
-                return candidato[0];
-            }
-            return null;
-        });
-        return dialogo.showAndWait();
+        txtCodigo.setText(codigoSugerido(false));
+        txtCodigo.setDisable(false);
+        cmbTipo.setValue(TIPO_RETRATO);
+        txtDescripcion.clear();
+        txtSesiones.setText("1");
+        txtEstado.setText(ReservaFoto.PENDIENTE);
+        valoresPorDefectoSegunTipo();
+        actualizarCamposSegunTipo();
     }
 
-    private ReservaFoto construirReserva(ReservaFoto existente, TextField txtCodigo,
-                                         ComboBox<String> cmbTipo, ComboBox<Cliente> cmbCliente, CheckBox chkNuevoCliente,
-                                         TextField txtNombre, TextField txtCorreo, TextField txtDescripcion, TextField txtSesiones,
-                                         ComboBox<String> cmbEstado, TextField txtPersonas, ComboBox<String> cmbFondo,
-                                         ComboBox<String> cmbEscala, ComboBox<String> cmbEdicion) {
+    private void cargarEnFormulario(ReservaFoto reserva) {
+        reservaEnEdicion = reserva;
 
-        Cliente cliente;
-        if (chkNuevoCliente.isSelected()) {
-            cliente = new Cliente(dao.siguienteCodigoCliente(), txtNombre.getText(), txtCorreo.getText());
-        } else {
-            cliente = cmbCliente.getValue();
-            if (cliente == null) throw new IllegalArgumentException("Debes seleccionar un cliente.");
+        seleccionarPorCodigo(cmbCliente, reserva.getCliente().getCodigo());
+        if (cmbCliente.getValue() == null) {   // el cliente no estaba en la lista cargada
+            Cliente cliente = reserva.getCliente();
+            txtCodigoCli.setText(cliente.getCodigo());
+            txtNombreCli.setText(cliente.getNombre());
+            txtCorreoCli.setText(cliente.getCorreo());
         }
 
-        String codigo = txtCodigo.getText();
+        txtCodigo.setText(reserva.getCodigo());
+        txtCodigo.setDisable(true);   // el código no se puede cambiar
+        cmbTipo.setValue(reserva.getTipo());
+        txtDescripcion.setText(reserva.getDescripcion());
+        txtSesiones.setText(String.valueOf(reserva.getSesiones()));
+        txtEstado.setText(reserva.getEstado());
+
+        valoresPorDefectoSegunTipo();
+        if (reserva instanceof Retrato) {
+            Retrato retrato = (Retrato) reserva;
+            txtPersonas.setText(String.valueOf(retrato.getPersonas()));
+            txtFondo.setText(retrato.getFondo());
+        } else if (reserva instanceof Producto) {
+            Producto producto = (Producto) reserva;
+            txtEscala.setText(producto.getEscala());
+            txtEdicion.setText(producto.getEdicion());
+        }
+        actualizarCamposSegunTipo();
+    }
+
+    private void valoresPorDefectoSegunTipo() {
+        txtPersonas.setText("1");
+        txtFondo.setText(Retrato.FONDO_SIMPLE);
+        txtEscala.setText(Producto.ESCALA_PEQUENA);
+        txtEdicion.setText(Producto.EDICION_BASICA);
+    }
+
+    private void actualizarCamposSegunTipo() {
+        boolean retrato = TIPO_RETRATO.equals(cmbTipo.getValue());
+        boolean producto = TIPO_PRODUCTO.equals(cmbTipo.getValue());
+        txtPersonas.setDisable(!retrato);
+        txtFondo.setDisable(!retrato);
+        txtEscala.setDisable(!producto);
+        txtEdicion.setDisable(!producto);
+    }
+
+    private void alElegirCliente(Cliente elegido) {
+        boolean existente = elegido != null;
+        if (existente) {
+            txtCodigoCli.setText(elegido.getCodigo());
+            txtNombreCli.setText(elegido.getNombre());
+            txtCorreoCli.setText(elegido.getCorreo());
+        }
+        txtCodigoCli.setDisable(existente);
+        txtNombreCli.setDisable(existente);
+        txtCorreoCli.setDisable(existente);
+    }
+
+    private Cliente leerCliente() {
+        Cliente elegido = cmbCliente.getValue();
+        if (elegido != null) return elegido;
+
+        String codigo = texto(txtCodigoCli).toUpperCase();
+        if (!codigo.matches("ENT-[0-9]{4}")) {
+            throw new IllegalArgumentException("El código del cliente debe tener formato ENT-0001.");
+        }
+        String nombre = texto(txtNombreCli);
+        if (nombre.isEmpty()) {
+            throw new IllegalArgumentException("El nombre del cliente es obligatorio.");
+        }
+        String correo = texto(txtCorreoCli);
+        if (!correo.contains("@") || !correo.contains(".")) {
+            throw new IllegalArgumentException("Ingresa un correo electrónico válido.");
+        }
+        for (Cliente existente : dao.listarClientes()) {
+            if (existente.getCodigo().equals(codigo)) {
+                throw new IllegalArgumentException("Ya existe el cliente " + codigo + ". Selecciónalo de la lista.");
+            }
+        }
+        return new Cliente(codigo, nombre, correo);
+    }
+
+    private ReservaFoto leerReserva(Cliente cliente, String codigoFijo) {
+        String codigo = codigoFijo != null ? codigoFijo : texto(txtCodigo).toUpperCase();
         String descripcion = txtDescripcion.getText();
-        int sesiones = Integer.parseInt(txtSesiones.getText().trim());
-        String estado = cmbEstado.getValue();
+        int sesiones = leerEntero(txtSesiones, "Las sesiones");
+        String estado = leerOpcion(txtEstado, "El estado",
+                ReservaFoto.PENDIENTE, ReservaFoto.EN_PROCESO, ReservaFoto.FINALIZADA);
 
-        if ("Retrato".equals(cmbTipo.getValue())) {
-            int personas = Integer.parseInt(txtPersonas.getText().trim());
-            return new Retrato(codigo, descripcion, sesiones, estado, cliente, personas, cmbFondo.getValue());
-        } else if ("Producto".equals(cmbTipo.getValue())) {
-            return new Producto(codigo, descripcion, sesiones, estado, cliente,
-                    cmbEscala.getValue(), cmbEdicion.getValue());
+        String tipo = cmbTipo.getValue();
+        if (TIPO_RETRATO.equals(tipo)) {
+            int personas = leerEntero(txtPersonas, "Las personas");
+            String fondo = leerOpcion(txtFondo, "El fondo", Retrato.FONDO_SIMPLE, Retrato.FONDO_ESPECIAL);
+            return new Retrato(codigo, descripcion, sesiones, estado, cliente, personas, fondo);
+        } else if (TIPO_PRODUCTO.equals(tipo)) {
+            String escala = leerOpcion(txtEscala, "La escala", Producto.ESCALA_PEQUENA, Producto.ESCALA_GRANDE);
+            String edicion = leerOpcion(txtEdicion, "La edición", Producto.EDICION_BASICA, Producto.EDICION_AVANZADA);
+            return new Producto(codigo, descripcion, sesiones, estado, cliente, escala, edicion);
         }
         throw new IllegalArgumentException("Selecciona el tipo de solicitud.");
     }
 
-    private void validarLimiteR2(ReservaFoto reserva, String codigoActual) {
+    private void guardarClienteSiEsNuevo(Cliente cliente) {
+        if (cmbCliente.getValue() == null) {
+            dao.insertarCliente(cliente);
+        }
+    }
+
+    private void validarLimiteR2(String codigoCliente, String codigoActual) {
         int cantidad = 0;
         for (ReservaFoto otra : dao.listarReservas()) {
-            boolean mismoCliente = otra.getCliente().getCodigo().equals(reserva.getCliente().getCodigo());
+            boolean mismoCliente = otra.getCliente().getCodigo().equals(codigoCliente);
             boolean esOtraSolicitud = codigoActual == null || !otra.getCodigo().equals(codigoActual);
             if (mismoCliente && esOtraSolicitud) cantidad++;
         }
-        if (cantidad >= 5) {
+        if (cantidad >= LIMITE_SOLICITUDES_POR_CLIENTE) {
             throw new IllegalArgumentException("El cliente ya tiene cinco solicitudes registradas. No puede agregar otra.");
         }
     }
 
-    private boolean existeClienteEnBD(String codigo) {
-        for (Cliente cliente : dao.listarClientes()) {
-            if (cliente.getCodigo().equals(codigo)) return true;
+    private int leerEntero(TextField campo, String nombre) {
+        try {
+            return Integer.parseInt(texto(campo));
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(nombre + " deben ser un número entero.");
         }
-        return false;
     }
 
-    private String siguienteCodigoReserva() {
-        try {
-            return dao.siguienteCodigoReserva();
-        } catch (RuntimeException e) {
-            mostrarError("No se pudo generar el código", e.getMessage());
-            return "FOT-0001";
+    private String leerOpcion(TextField campo, String nombre, String... validas) {
+        String ingresado = sinTildes(texto(campo));
+        for (String valida : validas) {
+            if (sinTildes(valida).equalsIgnoreCase(ingresado)) return valida;
         }
+        throw new IllegalArgumentException(nombre + " no es válido. Opciones: " + String.join(" / ", validas) + ".");
+    }
+
+    private String sinTildes(String texto) {
+        return Normalizer.normalize(texto, Normalizer.Form.NFD).replaceAll("\\p{M}", "");
+    }
+
+    private String texto(TextField campo) {
+        return campo.getText() == null ? "" : campo.getText().trim();
+    }
+
+    private String codigoSugerido(boolean deCliente) {
+        try {
+            return deCliente ? dao.siguienteCodigoCliente() : dao.siguienteCodigoReserva();
+        } catch (RuntimeException e) {
+            return "";
+        }
+    }
+
+    private String codigoDe(Cliente cliente) {
+        return cliente == null ? null : cliente.getCodigo();
+    }
+
+    private void seleccionarPorCodigo(ComboBox<Cliente> combo, String codigo) {
+        if (codigo != null) {
+            for (Cliente cliente : combo.getItems()) {
+                if (cliente.getCodigo().equals(codigo)) {
+                    combo.setValue(cliente);
+                    return;
+                }
+            }
+        }
+        combo.setValue(null);
+    }
+
+    private void configurarCeldasCliente(ComboBox<Cliente> combo, String textoVacio) {
+        combo.setPromptText(textoVacio);
+        combo.setButtonCell(crearCeldaCliente(textoVacio));
+        combo.setCellFactory(lista -> crearCeldaCliente(""));
+    }
+
+    private ListCell<Cliente> crearCeldaCliente(String textoVacio) {
+        return new ListCell<Cliente>() {
+            @Override
+            protected void updateItem(Cliente cliente, boolean vacio) {
+                super.updateItem(cliente, vacio);
+                setText(vacio || cliente == null ? textoVacio
+                        : cliente.getCodigo() + " - " + cliente.getNombre());
+            }
+        };
+    }
+
+    private String detalle(RuntimeException e) {
+        String mensaje = e.getMessage() == null ? "" : e.getMessage();
+        Throwable causa = e.getCause();
+        if (causa != null && causa.getMessage() != null && !mensaje.contains(causa.getMessage())) {
+            mensaje = mensaje + "\n" + causa.getMessage();
+        }
+        return mensaje.isBlank() ? "Ocurrió un error inesperado." : mensaje;
     }
 
     private void mostrarInformacion(String titulo, String mensaje) {
