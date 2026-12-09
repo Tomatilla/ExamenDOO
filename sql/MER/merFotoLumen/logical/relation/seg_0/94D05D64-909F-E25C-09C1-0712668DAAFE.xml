@@ -1,0 +1,20 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="FK_RESERVA_CLIENTE" directorySegmentName="seg_0" id="94D05D64-909F-E25C-09C1-0712668DAAFE">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:39:14 UTC</createdTime>
+<generatorID>488511BB-EE02-1DCB-8FC6-F3CE77E146C8</generatorID>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<engineerTo>
+<item key="EE6D48CE-D0BE-FDD1-8D26-D2F20AA4818E" value="true"/>
+</engineerTo>
+<sourcePk>05C6B5E0-C9B7-32A2-DA9D-C220830EBAB2</sourcePk>
+<identifying>false</identifying>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>9BEA02A5-11FC-4D03-9D34-22F3E5BC9304</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>64AA1E85-069B-5AD4-32E4-788D5ECAE331</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

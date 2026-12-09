@@ -1,0 +1,6 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<oracle.dbtools.crest.model.design.logical.LogicalDesign>
+   <object objectType="Entity" objectID="9BEA02A5-11FC-4D03-9D34-22F3E5BC9304" name="CLIENTE" seqName="seg_0" propertyClassName="oracle.dbtools.crest.model.design.logical.Entity" propertyParentId="48C06611-942D-C1DC-36AB-3122ABD6A95D" propertySourceId="" propertyTargetId=""/>
+   <object objectType="Entity" objectID="64AA1E85-069B-5AD4-32E4-788D5ECAE331" name="RESERVA FOTO" seqName="seg_0" propertyClassName="oracle.dbtools.crest.model.design.logical.Entity" propertyParentId="48C06611-942D-C1DC-36AB-3122ABD6A95D" propertySourceId="" propertyTargetId=""/>
+   <object objectType="Relation" objectID="94D05D64-909F-E25C-09C1-0712668DAAFE" name="FK_RESERVA_CLIENTE" seqName="seg_0" propertyClassName="oracle.dbtools.crest.model.design.logical.Relation" propertyParentId="48C06611-942D-C1DC-36AB-3122ABD6A95D" propertySourceId="9BEA02A5-11FC-4D03-9D34-22F3E5BC9304" propertyTargetId="64AA1E85-069B-5AD4-32E4-788D5ECAE331"/>
+</oracle.dbtools.crest.model.design.logical.LogicalDesign>

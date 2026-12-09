@@ -1,0 +1,74 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="9BEA02A5-11FC-4D03-9D34-22F3E5BC9304" name="CLIENTE">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:39:14 UTC</createdTime>
+<generatorID>AD2D0085-DF91-E8D6-46C9-177DEDB833BA</generatorID>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<engineerTo>
+<item key="EE6D48CE-D0BE-FDD1-8D26-D2F20AA4818E" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="CODIGO" id="0309AF75-A209-F462-52BB-1A213DB23278">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:39:14 UTC</createdTime>
+<generatorID>58FC87F4-0F1F-5228-C240-58675E405330</generatorID>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<engineerTo>
+<item key="EE6D48CE-D0BE-FDD1-8D26-D2F20AA4818E" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>29F79E34-7425-694E-0108-BA3BD73DA8E2</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="NOMBRE" id="38AB19F8-C6E0-6EE3-C7EA-9BEA4624034D">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:39:14 UTC</createdTime>
+<generatorID>A75B8F98-8B85-4FE1-F040-63B184F1720C</generatorID>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<engineerTo>
+<item key="EE6D48CE-D0BE-FDD1-8D26-D2F20AA4818E" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>E98785A2-40B8-A354-37CA-2F382B26D4FF</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="CORREO" id="64E1D4EB-FD09-4FB6-34E6-62E270311549">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:39:14 UTC</createdTime>
+<generatorID>E5709E4E-196C-0A18-CC04-4F2364B20C60</generatorID>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<engineerTo>
+<item key="EE6D48CE-D0BE-FDD1-8D26-D2F20AA4818E" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>E98785A2-40B8-A354-37CA-2F382B26D4FF</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="05C6B5E0-C9B7-32A2-DA9D-C220830EBAB2" name="PK CLIENTE">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:39:14 UTC</createdTime>
+<generatorID>7BB42577-DD58-992F-587E-560C65BDF631</generatorID>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<engineerTo>
+<item key="EE6D48CE-D0BE-FDD1-8D26-D2F20AA4818E" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>0309AF75-A209-F462-52BB-1A213DB23278</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

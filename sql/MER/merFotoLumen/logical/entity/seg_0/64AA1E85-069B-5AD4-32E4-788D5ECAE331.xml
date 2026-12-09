@@ -1,0 +1,170 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="64AA1E85-069B-5AD4-32E4-788D5ECAE331" name="RESERVA FOTO">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:39:14 UTC</createdTime>
+<generatorID>50C4748E-74FE-18E1-2D6A-D51D292B1B24</generatorID>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<engineerTo>
+<item key="EE6D48CE-D0BE-FDD1-8D26-D2F20AA4818E" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="CODIGO" id="2D3400C4-F264-54B4-B89B-5AA3BC79970A">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:39:14 UTC</createdTime>
+<generatorID>FB0C6ADC-B309-5DA1-560E-36B3381EC18D</generatorID>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<engineerTo>
+<item key="EE6D48CE-D0BE-FDD1-8D26-D2F20AA4818E" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>29F79E34-7425-694E-0108-BA3BD73DA8E2</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="TIPO" id="FA015D29-6010-F3EB-4633-FB4F257F70B1">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:39:14 UTC</createdTime>
+<generatorID>3BCD4643-801C-A4B1-FAA4-4AE7CD868D03</generatorID>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<engineerTo>
+<item key="EE6D48CE-D0BE-FDD1-8D26-D2F20AA4818E" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>29F79E34-7425-694E-0108-BA3BD73DA8E2</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="DESCRIPCION" id="EC8FF403-454E-BBA7-5F49-9A9F463730EC">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:39:14 UTC</createdTime>
+<generatorID>C7007511-AD99-3644-0BD7-2F725A8BB865</generatorID>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<engineerTo>
+<item key="EE6D48CE-D0BE-FDD1-8D26-D2F20AA4818E" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>656ABC69-7AC0-DE4A-9FAA-EE46F3AB7EE0</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="SESIONES" id="53740A85-9090-503D-404D-1AABD0D25B9C">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:39:14 UTC</createdTime>
+<generatorID>7F2CB8D6-6F4C-81A9-3423-16395DBD1DA0</generatorID>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<engineerTo>
+<item key="EE6D48CE-D0BE-FDD1-8D26-D2F20AA4818E" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>4998DCAE-8754-FA0D-A1BB-26B869A066CD</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="ESTADO" id="1FE6D883-F43E-1616-461E-41D61F0D5924">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:39:14 UTC</createdTime>
+<generatorID>0F444FD0-6337-CFCD-14B6-FCAD2E57019B</generatorID>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<engineerTo>
+<item key="EE6D48CE-D0BE-FDD1-8D26-D2F20AA4818E" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>E916F5AE-7D80-CDAE-52DF-1B97144D3B62</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="CLIENTE CODIGO" id="10595F78-76BF-D503-8B6F-9CB21F152B75">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:39:14 UTC</createdTime>
+<generatorID>94D05D64-909F-E25C-09C1-0712668DAAFE</generatorID>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<engineerTo>
+<item key="EE6D48CE-D0BE-FDD1-8D26-D2F20AA4818E" value="true"/>
+</engineerTo>
+<referedAttribute>0309AF75-A209-F462-52BB-1A213DB23278</referedAttribute>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>29F79E34-7425-694E-0108-BA3BD73DA8E2</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="PERSONAS" id="984C8FAA-B91E-7D52-1CB2-19AA1B8BECA2">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:39:14 UTC</createdTime>
+<generatorID>2D9B1504-BE84-BE9F-EA3B-09D3DFD78BB2</generatorID>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<engineerTo>
+<item key="EE6D48CE-D0BE-FDD1-8D26-D2F20AA4818E" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>4998DCAE-8754-FA0D-A1BB-26B869A066CD</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="FONDO" id="0427A52E-5613-45D1-D0A3-B7B5F9783139">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:39:14 UTC</createdTime>
+<generatorID>162F4560-6621-C535-CEA6-529AC08A4C23</generatorID>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<engineerTo>
+<item key="EE6D48CE-D0BE-FDD1-8D26-D2F20AA4818E" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>29F79E34-7425-694E-0108-BA3BD73DA8E2</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="ESCALA" id="6E71E04D-6F2F-C152-76C4-A4DF91165FE6">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:39:14 UTC</createdTime>
+<generatorID>6026FA75-EB7B-ACF2-EE69-347AA55DB804</generatorID>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<engineerTo>
+<item key="EE6D48CE-D0BE-FDD1-8D26-D2F20AA4818E" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>29F79E34-7425-694E-0108-BA3BD73DA8E2</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="EDICION" id="B23BF0EF-7167-1492-402A-894494466135">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:39:14 UTC</createdTime>
+<generatorID>4044BFAF-696D-48A7-6BFF-FBCEEEBF3522</generatorID>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<engineerTo>
+<item key="EE6D48CE-D0BE-FDD1-8D26-D2F20AA4818E" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>29F79E34-7425-694E-0108-BA3BD73DA8E2</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="59747814-7EC5-C41F-22B9-44C3E657DD36" name="PK RESERVA FOTO">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:39:14 UTC</createdTime>
+<generatorID>70CE024B-EE4A-DAAF-C058-42E4DBA0D560</generatorID>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<engineerTo>
+<item key="EE6D48CE-D0BE-FDD1-8D26-D2F20AA4818E" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>2D3400C4-F264-54B4-B89B-5AA3BC79970A</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

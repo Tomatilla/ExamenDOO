@@ -1,0 +1,165 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="50C4748E-74FE-18E1-2D6A-D51D292B1B24" name="RESERVA_FOTO">
+<sourceDDLFile>FotoLumen_MER_Oracle.sql</sourceDDLFile>
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<importedID>A568B896-CFEA-0A38-FB35-8FECA23DE38A</importedID>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="CODIGO" id="FB0C6ADC-B309-5DA1-560E-36B3381EC18D">
+<sourceDDLFile>FotoLumen_MER_Oracle.sql</sourceDDLFile>
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<importedID>BBE74208-A396-29D5-D6E7-8EB1101E4193</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>29F79E34-7425-694E-0108-BA3BD73DA8E2</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="TIPO" id="3BCD4643-801C-A4B1-FAA4-4AE7CD868D03">
+<sourceDDLFile>FotoLumen_MER_Oracle.sql</sourceDDLFile>
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<importedID>4E16FD5B-41AC-AF54-E7AA-923C0764B4D1</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>29F79E34-7425-694E-0108-BA3BD73DA8E2</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="DESCRIPCION" id="C7007511-AD99-3644-0BD7-2F725A8BB865">
+<sourceDDLFile>FotoLumen_MER_Oracle.sql</sourceDDLFile>
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<importedID>2A2B5C8E-4D16-3601-5159-F70D195B7382</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>656ABC69-7AC0-DE4A-9FAA-EE46F3AB7EE0</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="SESIONES" id="7F2CB8D6-6F4C-81A9-3423-16395DBD1DA0">
+<sourceDDLFile>FotoLumen_MER_Oracle.sql</sourceDDLFile>
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<importedID>01092860-FB0E-487B-0072-F2CEFD6C10B7</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>4998DCAE-8754-FA0D-A1BB-26B869A066CD</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="ESTADO" id="0F444FD0-6337-CFCD-14B6-FCAD2E57019B">
+<sourceDDLFile>FotoLumen_MER_Oracle.sql</sourceDDLFile>
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<importedID>A234032C-4A8B-797B-F40F-EE68AAD231D1</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>E916F5AE-7D80-CDAE-52DF-1B97144D3B62</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="CLIENTE_CODIGO" id="0E9FE290-5445-49AE-B891-A2376971BF84">
+<sourceDDLFile>FotoLumen_MER_Oracle.sql</sourceDDLFile>
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<importedID>58467694-2A60-ED57-4E0F-FD1BDEB5E34E</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>29F79E34-7425-694E-0108-BA3BD73DA8E2</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="488511BB-EE02-1DCB-8FC6-F3CE77E146C8" referredColumn="58FC87F4-0F1F-5228-C240-58675E405330"/>
+</associations>
+</Column>
+<Column name="PERSONAS" id="2D9B1504-BE84-BE9F-EA3B-09D3DFD78BB2">
+<sourceDDLFile>FotoLumen_MER_Oracle.sql</sourceDDLFile>
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<importedID>E470186B-1EAC-2B8A-1089-A03D7390507F</importedID>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>4998DCAE-8754-FA0D-A1BB-26B869A066CD</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="FONDO" id="162F4560-6621-C535-CEA6-529AC08A4C23">
+<sourceDDLFile>FotoLumen_MER_Oracle.sql</sourceDDLFile>
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<importedID>6B277624-EB3E-2300-A7AA-9FBA99C2FE5B</importedID>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>29F79E34-7425-694E-0108-BA3BD73DA8E2</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="ESCALA" id="6026FA75-EB7B-ACF2-EE69-347AA55DB804">
+<sourceDDLFile>FotoLumen_MER_Oracle.sql</sourceDDLFile>
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<importedID>FECC5DBB-EC64-A580-1C05-97AE7BA9BBC4</importedID>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>29F79E34-7425-694E-0108-BA3BD73DA8E2</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="EDICION" id="4044BFAF-696D-48A7-6BFF-FBCEEEBF3522">
+<sourceDDLFile>FotoLumen_MER_Oracle.sql</sourceDDLFile>
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<importedID>6179C730-BB3A-E742-41B7-A27128FAFC6F</importedID>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>29F79E34-7425-694E-0108-BA3BD73DA8E2</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="70CE024B-EE4A-DAAF-C058-42E4DBA0D560" name="PK_RESERVA_FOTO">
+<sourceDDLFile>FotoLumen_MER_Oracle.sql</sourceDDLFile>
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<importedID>A15CD7C6-5EBB-5ED8-1AFB-B31DF3BEEC38</importedID>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="FB0C6ADC-B309-5DA1-560E-36B3381EC18D"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="9C614660-46EC-E06D-3CE5-B6FD29A06BED" name="FK_RESERVA_CLIENTE">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="0E9FE290-5445-49AE-B891-A2376971BF84"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

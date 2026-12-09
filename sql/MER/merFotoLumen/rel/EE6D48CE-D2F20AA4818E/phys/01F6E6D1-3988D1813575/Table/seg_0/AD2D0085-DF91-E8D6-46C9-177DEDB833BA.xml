@@ -1,0 +1,36 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev20c class="oracle.dbtools.crest.model.design.storage.oracle.v20c.TableProxyOraclev20c" name="CLIENTE" directorySegmentName="seg_0" id="AD2D0085-DF91-E8D6-46C9-177DEDB833BA">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="CODIGO" id="58FC87F4-0F1F-5228-C240-58675E405330">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="NOMBRE" id="A75B8F98-8B85-4FE1-F040-63B184F1720C">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="CORREO" id="E5709E4E-196C-0A18-CC04-4F2364B20C60">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+</ColumnProxy>
+</columnProxies>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="PK_CLIENTE" id="7BB42577-DD58-992F-587E-560C65BDF631">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<indexSort>SORTED</indexSort>
+</PrimaryKey>
+</primaryKeys>
+</TableProxyOraclev20c>

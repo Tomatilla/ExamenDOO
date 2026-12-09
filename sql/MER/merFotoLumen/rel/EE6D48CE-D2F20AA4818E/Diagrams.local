@@ -1,0 +1,4 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<oracle.dbtools.crest.model.design.relational.RelationalDesign>
+   <object objectType="main_view" objectID="36C1A392-6B9C-1B35-80C7-4604F70A1349" name="FotoLumen_MER_Oracle" visible="true"/>
+</oracle.dbtools.crest.model.design.relational.RelationalDesign>

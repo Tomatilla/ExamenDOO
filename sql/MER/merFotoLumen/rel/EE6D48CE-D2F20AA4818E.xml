@@ -1,0 +1,15 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<relationalModel class="oracle.dbtools.crest.model.design.relational.RelationalDesign" name="FotoLumen_MER_Oracle" id="EE6D48CE-D0BE-FDD1-8D26-D2F20AA4818E" mainViewID="36C1A392-6B9C-1B35-80C7-4604F70A1349">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:41 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<shouldBeOpen>false</shouldBeOpen>
+<selectedRDBMSSite>01F6E6D1-21D0-CFBD-ABDD-3988D1813575</selectedRDBMSSite>
+<importDDLFileStamps>
+<importDDLFileStamp class="oracle.dbtools.crest.imports.DDLFileStamp">
+<fileName>FotoLumen_MER_Oracle.sql</fileName>
+<pathName>C:\Users\sagen\OneDrive\Escritorio</pathName>
+<dbType>17</dbType>
+</importDDLFileStamp>
+</importDDLFileStamps>
+</relationalModel>

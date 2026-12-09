@@ -1,0 +1,7 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<LogicalDesign class="oracle.dbtools.crest.model.design.logical.LogicalDesign" name="Logical" id="48C06611-942D-C1DC-36AB-3122ABD6A95D" mainViewID="3027A39E-B9D2-8816-D23A-871FC2D1CE03">
+<createdBy>AO-Alumno</createdBy>
+<createdTime>2026-09-21 11:59:47 UTC</createdTime>
+<ownerDesignName>PRIMERA FORMA NORMAL</ownerDesignName>
+<shouldBeOpen>false</shouldBeOpen>
+</LogicalDesign>

@@ -1,0 +1,78 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev20c class="oracle.dbtools.crest.model.design.storage.oracle.v20c.TableProxyOraclev20c" name="RESERVA_FOTO" directorySegmentName="seg_0" id="50C4748E-74FE-18E1-2D6A-D51D292B1B24">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="CLIENTE_CODIGO" id="0E9FE290-5445-49AE-B891-A2376971BF84">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="ESTADO" id="0F444FD0-6337-CFCD-14B6-FCAD2E57019B">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="FONDO" id="162F4560-6621-C535-CEA6-529AC08A4C23">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="PERSONAS" id="2D9B1504-BE84-BE9F-EA3B-09D3DFD78BB2">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="TIPO" id="3BCD4643-801C-A4B1-FAA4-4AE7CD868D03">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="EDICION" id="4044BFAF-696D-48A7-6BFF-FBCEEEBF3522">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="ESCALA" id="6026FA75-EB7B-ACF2-EE69-347AA55DB804">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="SESIONES" id="7F2CB8D6-6F4C-81A9-3423-16395DBD1DA0">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="DESCRIPCION" id="C7007511-AD99-3644-0BD7-2F725A8BB865">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="CODIGO" id="FB0C6ADC-B309-5DA1-560E-36B3381EC18D">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+</ColumnProxy>
+</columnProxies>
+<foreignKeys>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="FK_RESERVA_CLIENTE" id="9C614660-46EC-E06D-3CE5-B6FD29A06BED">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+</ForeignKey>
+</foreignKeys>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="PK_RESERVA_FOTO" id="70CE024B-EE4A-DAAF-C058-42E4DBA0D560">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<indexSort>SORTED</indexSort>
+</PrimaryKey>
+</primaryKeys>
+</TableProxyOraclev20c>

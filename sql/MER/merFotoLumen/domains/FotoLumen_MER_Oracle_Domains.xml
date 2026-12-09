@@ -1,0 +1,60 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<DomainFile class="oracle.dbtools.crest.model.design.DomainFileWrapper" fileName="FotoLumen_MER_Oracle_Domains">
+<domains>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_10" id="29F79E34-7425-694E-0108-BA3BD73DA8E2">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>0</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<dataTypeSize>10</dataTypeSize>
+<fileName>FotoLumen_MER_Oracle_Domains</fileName>
+<logicalDatatype>LOGDT024</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="NUMERIC_10_0_0" id="4998DCAE-8754-FA0D-A1BB-26B869A066CD">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>10</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<dataTypeSize>0</dataTypeSize>
+<fileName>FotoLumen_MER_Oracle_Domains</fileName>
+<logicalDatatype>LOGDT019</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_255" id="656ABC69-7AC0-DE4A-9FAA-EE46F3AB7EE0">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>0</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<dataTypeSize>255</dataTypeSize>
+<fileName>FotoLumen_MER_Oracle_Domains</fileName>
+<logicalDatatype>LOGDT024</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_20" id="E916F5AE-7D80-CDAE-52DF-1B97144D3B62">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>0</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<dataTypeSize>20</dataTypeSize>
+<fileName>FotoLumen_MER_Oracle_Domains</fileName>
+<logicalDatatype>LOGDT024</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_100" id="E98785A2-40B8-A354-37CA-2F382B26D4FF">
+<createdBy>sagen</createdBy>
+<createdTime>2026-12-09 14:38:59 UTC</createdTime>
+<ownerDesignName>merFotoLumen</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>0</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<dataTypeSize>100</dataTypeSize>
+<fileName>FotoLumen_MER_Oracle_Domains</fileName>
+<logicalDatatype>LOGDT024</logicalDatatype>
+</Domain>
+</domains>
+</DomainFile>
