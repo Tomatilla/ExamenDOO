@@ -53,10 +53,6 @@ public class ClienteController {
     @FXML
     private Button btnEliminar;
     @FXML
-    private Button btnLimpiar;
-    @FXML
-    private Button btnVolver;
-    @FXML
     private Button btnVerSolicitudes;
     @FXML
     private Button btnNuevaSolicitud;

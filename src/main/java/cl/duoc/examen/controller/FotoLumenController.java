@@ -36,12 +36,6 @@ public class FotoLumenController {
     private TextField txtBuscar;
     @FXML
     private ComboBox<Cliente> cmbBusCliente;
-    @FXML
-    private Button btnBuscar;
-    @FXML
-    private Button btnVerTodo;
-    @FXML
-    private Button btnClientes;
 
     @FXML
     private TableView<ReservaFoto> tablaReservas;
@@ -98,8 +92,6 @@ public class FotoLumenController {
     private Button btnEditar;
     @FXML
     private Button btnEliminar;
-    @FXML
-    private Button btnLimpiar;
     @FXML
     private Label lblCantidad;
 
